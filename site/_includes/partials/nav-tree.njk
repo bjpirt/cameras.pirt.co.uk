@@ -1,0 +1,16 @@
+{% macro navTree(node, currentUrl) %}
+<ul>
+  {% for child in node.children %}
+    <li>
+      {% if child.title %}
+      <a href="{{ child.url }}"{% if child.url == currentUrl %} aria-current="page"{% endif %}>{{ child.title }}</a>
+      {% else %}
+      <span class="nav-folder">{{ child.label }}</span>
+      {% endif %}
+      {% if child.children.length and (not child.title or currentUrl.startsWith(child.url)) %}
+        {{ navTree(child, currentUrl) }}
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
+{% endmacro %}

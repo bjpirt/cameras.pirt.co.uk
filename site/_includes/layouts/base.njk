@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url != "/" %}{{ title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="site-title" href="/">{{ site.title }}</a>
+    <nav class="site-sections" aria-label="Sections">
+      {% set currentSection = page.url | topSection %}
+      {% for section in site.sections %}
+        <a href="{{ section.url }}"{% if section.url == currentSection %} aria-current="true"{% endif %}>{{ section.title }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  {{ content | safe }}
+  <footer class="site-footer">
+    <p>&copy; {{ site.author }}.</p>
+  </footer>
+</body>
+</html>

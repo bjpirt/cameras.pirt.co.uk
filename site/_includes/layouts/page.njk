@@ -1,0 +1,51 @@
+---
+layout: layouts/base.njk
+---
+{% from "partials/nav-tree.njk" import navTree %}
+{% set sectionUrl = page.url | topSection %}
+{% set tree = collections.pages | sectionTree(sectionUrl) if sectionUrl != "/" else null %}
+{% set guidePages = collections.pages | guidePages(page.url) %}
+<div class="layout{% if not tree %} layout--wide{% endif %}">
+  {% if tree %}
+  <nav class="sidebar" aria-label="{{ tree.title }}">
+    <a class="sidebar-title" href="{{ tree.url }}"{% if page.url == tree.url %} aria-current="page"{% endif %}>{{ tree.title }}</a>
+    {{ navTree(tree, page.url) }}
+  </nav>
+  {% endif %}
+  <main id="main" class="content">
+    {% set crumbs = collections.pages | breadcrumbs(page.url) %}
+    {% if crumbs.length %}
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      {% for crumb in crumbs %}<a href="{{ crumb.url }}">{{ crumb.title }}</a> › {% endfor %}
+    </nav>
+    {% endif %}
+
+    {% include "partials/page-meta.njk" %}
+
+    <article class="prose">
+      {{ content | safe }}
+      {% if lists %}
+      <ul class="collection-list">
+        {% for item in collections.pages | inCollection(lists) %}
+        <li><a href="{{ item.url }}">{{ item.data.title }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </article>
+
+    {% if guidePages.length %}
+    {% set guideIndex = guidePages[0] %}
+    <nav class="guide-nav" aria-label="Guide">
+      {% for item in guidePages %}
+        {% if item.url == page.url %}
+          {% set prev = guidePages[loop.index0 - 1] if loop.index0 > 0 else null %}
+          {% set next = guidePages[loop.index0 + 1] if loop.index0 + 1 < guidePages.length else null %}
+          {% if prev %}<a class="guide-prev" href="{{ prev.url }}">← {{ prev.data.title }}</a>{% endif %}
+          {% if next %}<a class="guide-next" href="{{ next.url }}">{{ next.data.title }} →</a>{% endif %}
+        {% endif %}
+      {% endfor %}
+      <a class="guide-print" href="{{ guideIndex.url }}print/">Whole guide for printing</a>
+    </nav>
+    {% endif %}
+  </main>
+</div>

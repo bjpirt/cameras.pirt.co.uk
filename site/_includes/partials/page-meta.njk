@@ -1,0 +1,18 @@
+{% if (variants_tested and variants_tested.length) or (prerequisites and prerequisites.length) or (tools and tools.length) or (camera_types and camera_types.length) %}
+<aside class="page-meta">
+  <dl>
+    {% if prerequisites and prerequisites.length %}
+    <div><dt>Read first</dt><dd>
+      {% for prereq in prerequisites %}
+        {% set prereqUrl = prereq | resolveLink(page.inputPath) %}
+        {% set prereqPage = collections.pages | pageByUrl(prereqUrl) %}
+        <a href="{{ prereqUrl }}">{{ prereqPage.data.title if prereqPage else prereq }}</a>{% if not loop.last %}, {% endif %}
+      {% endfor %}
+    </dd></div>
+    {% endif %}
+    {% if tools and tools.length %}<div><dt>Tools</dt><dd>{{ tools | join(", ") }}</dd></div>{% endif %}
+    {% if camera_types and camera_types.length %}<div><dt>Camera types</dt><dd>{{ camera_types | join(", ") }}</dd></div>{% endif %}
+    {% if variants_tested and variants_tested.length %}<div><dt>Variants tested</dt><dd>{{ variants_tested | join(", ") }}</dd></div>{% endif %}
+  </dl>
+</aside>
+{% endif %}

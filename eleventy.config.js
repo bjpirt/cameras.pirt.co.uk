@@ -1,0 +1,257 @@
+import fs from "node:fs";
+import path from "node:path";
+import markdownItAnchor from "markdown-it-anchor";
+
+const INPUT_DIR = "content";
+const ASSET_EXTENSIONS = "png,jpg,jpeg,gif,svg,webp,avif,pdf";
+
+// Sources are written with relative links to other .md files and to images
+// beside them (see AGENTS.md). Pages are published with clean URLs, so
+// "techniques/cleaning.md" becomes "/techniques/cleaning/" and its relative
+// links would otherwise break. Every relative link is therefore resolved
+// against the source file and rewritten as a root-relative URL.
+
+const isExternal = (href) => /^(?:[a-z][a-z0-9+.-]*:|\/\/|\/|#)/i.test(href);
+
+// Path of a source file relative to the input directory, e.g. "techniques/cleaning.md".
+function sourcePath(inputPath) {
+  return path.posix.relative(INPUT_DIR, path.posix.normalize(inputPath.replace(/\\/g, "/")));
+}
+
+function mdPathToUrl(mdPath) {
+  const withoutExt = mdPath.replace(/\.md$/, "");
+  if (withoutExt === "index") return "/";
+  if (withoutExt.endsWith("/index")) return `/${withoutExt.slice(0, -"index".length)}`;
+  return `/${withoutExt}/`;
+}
+
+const brokenLinks = new Map();
+// Source path -> set of .md source paths it links to, checked against unpublished pages after the build.
+const pageLinks = new Map();
+const unpublished = new Set();
+
+function addTo(map, key, value) {
+  if (!map.has(key)) map.set(key, new Set());
+  map.get(key).add(value);
+}
+
+function resolveHref(href, inputPath) {
+  if (!href || !inputPath || isExternal(href)) return href;
+  const match = href.match(/^([^?#]*)(.*)$/);
+  const [, target, suffix] = match;
+  if (!target) return href;
+
+  const fromDir = path.posix.dirname(sourcePath(inputPath));
+  const resolved = path.posix.normalize(path.posix.join(fromDir, decodeURI(target)));
+
+  if (!fs.existsSync(path.join(INPUT_DIR, resolved))) {
+    addTo(brokenLinks, sourcePath(inputPath), href);
+  } else if (resolved.endsWith(".md")) {
+    addTo(pageLinks, sourcePath(inputPath), resolved);
+  }
+
+  const url = resolved.endsWith(".md") ? mdPathToUrl(resolved) : `/${resolved}`;
+  return encodeURI(url) + suffix;
+}
+
+function rewriteLinksPlugin(md) {
+  md.core.ruler.push("rewrite_relative_links", (state) => {
+    const inputPath = state.env?.page?.inputPath;
+    if (!inputPath) return;
+    const walk = (tokens) => {
+      for (const token of tokens) {
+        if (token.type === "link_open") {
+          token.attrSet("href", resolveHref(token.attrGet("href"), inputPath));
+        } else if (token.type === "image") {
+          token.attrSet("src", resolveHref(token.attrGet("src"), inputPath));
+        }
+        if (token.children) walk(token.children);
+      }
+    };
+    walk(state.tokens);
+  });
+}
+
+// Each section's index comes before its children, then numbered pages sort by path.
+function guideSortKey(item, guideDir) {
+  const rel = path.posix.relative(guideDir, sourcePath(item.inputPath));
+  return rel.replace(/(^|\/)index\.md$/, "$1");
+}
+
+function guideDirOf(item) {
+  const src = sourcePath(item.inputPath);
+  const match = src.match(/^(in-depth-guides\/[^/]+\/guide)\//);
+  return match ? match[1] : null;
+}
+
+export default function (eleventyConfig) {
+  eleventyConfig.amendLibrary("md", (md) => {
+    md.set({ html: true, typographer: true });
+    md.use(markdownItAnchor, {
+      permalink: markdownItAnchor.permalink.headerLink({ safariReaderFix: true }),
+      level: [2, 3, 4],
+    });
+    md.use(rewriteLinksPlugin);
+  });
+
+  // Agent briefs live beside the content but are not part of the site.
+  eleventyConfig.ignores.add(`${INPUT_DIR}/**/CLAUDE.md`);
+  eleventyConfig.ignores.add(`${INPUT_DIR}/**/AGENTS.md`);
+
+  // Pages with `published: false` are left out of the build and every collection.
+  eleventyConfig.addPreprocessor("unpublished", "md", (data) => {
+    if (data.published === false) {
+      unpublished.add(sourcePath(data.page.inputPath));
+      return false;
+    }
+  });
+
+  eleventyConfig.addPassthroughCopy(`${INPUT_DIR}/**/*.{${ASSET_EXTENSIONS}}`);
+  eleventyConfig.addPassthroughCopy({ "site/assets": "assets" });
+  eleventyConfig.addWatchTarget("site/assets/");
+
+  eleventyConfig.addGlobalData("layout", "layouts/page.njk");
+
+  eleventyConfig.addCollection("pages", (api) =>
+    api.getAll().filter((item) => item.inputPath.endsWith(".md")),
+  );
+
+  eleventyConfig.addCollection("cameraGuides", (api) =>
+    api
+      .getAll()
+      .filter((item) => /\/in-depth-guides\/[^/]+\/guide\/index\.md$/.test(item.inputPath))
+      .sort((a, b) => a.url.localeCompare(b.url)),
+  );
+
+  // All pages of the guide that `url` belongs to, in reading order.
+  eleventyConfig.addFilter("guidePages", (collection, url) => {
+    const page = collection.find((item) => item.url === url);
+    const guideDir = page && guideDirOf(page);
+    if (!guideDir) return [];
+    return collection
+      .filter((item) => guideDirOf(item) === guideDir)
+      .sort((a, b) => guideSortKey(a, guideDir).localeCompare(guideSortKey(b, guideDir)));
+  });
+
+  // Navigation tree for one top-level section, built from the folder structure.
+  eleventyConfig.addFilter("sectionTree", (collection, sectionUrl) => {
+    const nodes = new Map();
+    const nodeFor = (url) => {
+      if (!nodes.has(url)) {
+        const slug = url.split("/").at(-2) || "";
+        const label = slug.charAt(0).toUpperCase() + slug.slice(1).replace(/-/g, " ");
+        nodes.set(url, { url, title: null, label, sortKey: url.slice(1), children: [] });
+      }
+      return nodes.get(url);
+    };
+    for (const item of collection) {
+      if (!item.url || !item.url.startsWith(sectionUrl)) continue;
+      const node = nodeFor(item.url);
+      node.title = item.data.nav_title || item.data.title;
+      node.sortKey = sourcePath(item.inputPath).replace(/(^|\/)index\.md$/, "$1");
+    }
+    for (const node of nodes.values()) {
+      if (node.url === sectionUrl) continue;
+      const parentUrl = node.url.replace(/[^/]+\/$/, "");
+      nodeFor(parentUrl).children.push(node);
+    }
+    for (const node of nodes.values()) {
+      node.children.sort((a, b) => a.sortKey.localeCompare(b.sortKey));
+    }
+    return nodes.get(sectionUrl) || null;
+  });
+
+  eleventyConfig.addFilter("breadcrumbs", (collection, url) => {
+    const titles = new Map(collection.map((item) => [item.url, item.data.nav_title || item.data.title]));
+    const crumbs = [];
+    let current = url.replace(/[^/]+\/$/, "");
+    while (current && current !== "/") {
+      if (titles.has(current)) crumbs.unshift({ url: current, title: titles.get(current) });
+      current = current.replace(/[^/]+\/$/, "");
+    }
+    crumbs.unshift({ url: "/", title: "Home" });
+    return url === "/" ? [] : crumbs;
+  });
+
+  eleventyConfig.addFilter("pageByUrl", (collection, url) => collection.find((item) => item.url === url));
+
+  // Pages whose front matter has `collection: <name>`, sorted by title.
+  eleventyConfig.addFilter("inCollection", (collection, name) =>
+    collection
+      .filter((item) => item.data.collection === name)
+      .sort((a, b) => String(a.data.title).localeCompare(String(b.data.title))),
+  );
+
+  // Front-matter links (e.g. prerequisites) are written like body links.
+  eleventyConfig.addFilter("resolveLink", (href, inputPath) => resolveHref(href, inputPath));
+
+  eleventyConfig.addFilter("topSection", (url) => (url.match(/^\/[^/]+\//) || ["/"])[0]);
+
+  eleventyConfig.addFilter("isoDate", (value) => {
+    if (!value) return "";
+    const date = value instanceof Date ? value : new Date(value);
+    return Number.isNaN(date.getTime()) ? String(value) : date.toISOString().slice(0, 10);
+  });
+
+  // One printable page per deep-dive guide: every chapter and appendix in order.
+  eleventyConfig.addTemplate(
+    "guide-print.njk",
+    `{% set guidePages = collections.pages | guidePages(guide.url) %}
+<header class="print-cover">
+  <h1>{{ guide.data.title }}</h1>
+  <p>Complete guide for printing. Generated {{ page.date | isoDate }}.</p>
+</header>
+{% for chapter in guidePages %}{% if chapter.url != guide.url %}
+<section class="print-chapter" id="chapter-{{ loop.index }}">
+  {{ chapter.content | safe }}
+</section>
+{% endif %}{% endfor %}`,
+    {
+      layout: "layouts/print.njk",
+      pagination: { data: "collections.cameraGuides", size: 1, alias: "guide" },
+      permalink: (data) => `${data.guide.url}print/`,
+      eleventyComputed: { title: (data) => `${data.guide.data.title} (print)` },
+      eleventyExcludeFromCollections: true,
+    },
+  );
+
+  eleventyConfig.on("eleventy.before", () => {
+    brokenLinks.clear();
+    pageLinks.clear();
+    unpublished.clear();
+  });
+
+  eleventyConfig.on("eleventy.after", () => {
+    if (brokenLinks.size > 0) {
+      console.warn("[cameras] Relative links pointing at missing files:");
+      for (const [file, hrefs] of brokenLinks) {
+        for (const href of hrefs) console.warn(`  ${file}: ${href}`);
+      }
+    }
+    const toUnpublished = [];
+    for (const [file, targets] of pageLinks) {
+      if (unpublished.has(file)) continue;
+      for (const target of targets) {
+        if (unpublished.has(target)) toUnpublished.push(`  ${file}: ${target}`);
+      }
+    }
+    if (toUnpublished.length > 0) {
+      console.warn("[cameras] Links to unpublished pages (these will 404):");
+      for (const line of toUnpublished) console.warn(line);
+    }
+    if (unpublished.size > 0) {
+      console.log(`[cameras] Skipped ${unpublished.size} unpublished page(s).`);
+    }
+  });
+
+  return {
+    dir: {
+      input: INPUT_DIR,
+      includes: "../site/_includes",
+      data: "../site/_data",
+      output: "_site",
+    },
+    markdownTemplateEngine: false,
+    htmlTemplateEngine: "njk",
+  };
+}
