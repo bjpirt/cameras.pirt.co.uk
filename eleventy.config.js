@@ -70,6 +70,26 @@ function rewriteLinksPlugin(md) {
     };
     walk(state.tokens);
   });
+
+  const renderImage = md.renderer.rules.image;
+  md.renderer.rules.image = (tokens, index, options, env, renderer) => {
+    const token = tokens[index];
+    const title = token.attrGet("title") || "";
+    if (!title.startsWith("interactive:")) return renderImage(tokens, index, options, env, renderer);
+
+    const src = token.attrGet("src");
+    const fallback = resolveHref(title.slice("interactive:".length), env.page.inputPath);
+    if (!src.startsWith("/") || !src.endsWith(".svg") || !fallback.startsWith("/") || !fallback.endsWith(".svg")) {
+      throw new Error(`Interactive diagrams require local SVG files: ${env.page.inputPath}`);
+    }
+    const svg = fs.readFileSync(path.join(INPUT_DIR, decodeURI(src.slice(1))), "utf8");
+    const viewBox = svg.match(/\bviewBox="[\d.-]+\s+[\d.-]+\s+([\d.]+)\s+([\d.]+)"/);
+    if (!viewBox || Number(viewBox[1]) <= 0 || Number(viewBox[2]) <= 0) {
+      throw new Error(`Interactive SVG requires a valid viewBox: ${src}`);
+    }
+    const alt = md.utils.escapeHtml(renderer.renderInlineAsText(token.children, options, env));
+    return `<span class="interactive-diagram"><iframe src="${md.utils.escapeHtml(src)}" title="${alt}" sandbox="allow-scripts" width="${viewBox[1]}" height="${viewBox[2]}" style="aspect-ratio: ${viewBox[1]} / ${viewBox[2]}"></iframe><img class="interactive-diagram-print" src="${md.utils.escapeHtml(fallback)}" alt="${alt}"></span>`;
+  };
 }
 
 // Each section's index comes before its children, then numbered pages sort by path.

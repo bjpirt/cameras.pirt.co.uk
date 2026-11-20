@@ -17,6 +17,14 @@ Pages get clean URLs (`content/articles/adjusting-shutter-speeds.md` → `/artic
 
 Each deep-dive guide also gets a single printable page at `/in-depth-guides/<camera>/guide/print/`, with every chapter and appendix in order, for printing to PDF.
 
+Interactive SVGs can be embedded using a Markdown image with an `interactive:` title naming a static SVG for printing:
+
+```md
+![Description](images/animation.svg "interactive:images/static-diagram.svg")
+```
+
+The build generates a responsive, script-enabled sandboxed iframe and substitutes the static image when printing. Both paths are relative to the Markdown page. Ordinary images are unchanged.
+
 ```
 cameras.pirt.co.uk/
 ├── content/                 Site pages; folders mirror the URLs

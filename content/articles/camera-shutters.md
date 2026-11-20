@@ -26,21 +26,21 @@ A shutter can sit in one of three places in the light path:
 - **Behind the lens**, between the rear element and the mirror or film.
 - **Just in front of the film**, at the focal plane, built into the camera body.
 
-<!-- Diagram of different shutter arrangements -->
+![Side views showing a shutter between lens elements, behind the lens, and just in front of the film at the focal plane. Light travels from left to right; all three shutters are shown open.](images/shutter-arrangements.svg)
 
 Near the aperture, light from every part of the scene passes through the same small opening. A shutter there dims and brightens the whole image at once as it opens and closes, so every part of the frame gets the same exposure. The opening is small, so the shutter can be small and light, but each lens needs a shutter of its own, so they are often used in fixed lens cameras, though some medium format cameras use interchangeable lenses including the shutter (e.g. Bronica). Shutters that work in this way are commonly called **Leaf Shutters**.
 
-<!-- Photos of leaf shutters -->
+<!-- TODO: Photos of leaf shutters -->
 
 An alternative shutter arrangement is the **Focal Plane Shutter**. At the focal plane, the shutter sits a few millimetres in front of the film and covers the whole 24 × 36 mm frame. It's built in to the body, so lenses can be changed with no impact on the shutter, but it must be large enough to cover the frame and it exposes the film in sequence rather than all at once. That difference sets each type's top speed, its flash sync speed and how it has to be tested.
 
-<!-- Photos of focal plane -->
+<!-- TODO: Photos of focal plane shutter -->
 
 ## Leaf shutters
 
 A leaf shutter is a ring of thin metal blades, usually between two and five, that sits between the lens elements beside the aperture. Each blade pivots on a pin in the shutter body. A drive ring, turned by a spring, swings all the blades outwards together to open the shutter, then back inwards to close it.
 
-<!-- Plan: diagram of a five-blade leaf shutter, closed, half open and fully open, with the drive ring and blade pins labelled. -->
+![Schematic front views of a five-blade leaf shutter, closed, partly open and fully open, with the blades, pivot pins and drive ring labelled.](images/leaf-shutter.svg)
 
 At the fastest speeds, the blades simply open and close as quickly as the spring allows. Turning the shutter dial to select a speed will adjust a spring to control how slow or fast the shutter blades move. For slower speeds, a gear train holds the blades open and lets them close only after a delay. The train is slowed by an escapement (a small pallet rocking against a toothed wheel, as in a clock), and the speed dial changes how much of the train has to run before the blades are released. In electronically controlled leaf shutters, found in many automatic compacts, a magnet and a timing circuit take the place of the gear train.
 
@@ -54,7 +54,7 @@ The opening and closing also make a leaf shutter's effective exposure depend on 
 
 A focal-plane shutter uses two curtains that cross the film one after the other. When the shutter is cocked, the first curtain covers the film gate. On release, the first curtain runs across and uncovers the film; the second curtain follows and covers it again. The exposure at any point on the film is the time between the first curtain uncovering it and the second curtain covering it.
 
-<!-- Plan: diagram of curtain position against time, for a slow speed (frame fully open, then closed) and a fast speed (slit crossing the frame), with the exposure at each point shaded. -->
+![An illustration of how a shutter works at different speeds](images/focal-plane-curtains-sequence.svg)
 
 ### Slow speeds and fast speeds
 
@@ -64,7 +64,9 @@ At fast speeds, the second curtain starts before the first has finished. A slit 
 
 It is important not to think of this as a constant width slit travelling at a constant speed. In reality, due to the physical fact that things with mass take time to accelerate, the curtains are normally accelerating as they move across the frame. However, because they are both tuned to move with the same acceleration, this means that avery point on the negative is still exposed for the same amount of time. As an illustration of this, imagine two people in an airport walking onto a travelator 10 seconds apart. The time between them is always 10 seconds even as they move further apart as the first steps on to the travelator.
 
-<!-- Diagrams of slow vs fast speed shutters -->
+Here's an interactive demonstration of the curtains travelling at different shutter speeds:
+
+![Interactive diagram of the curtains crossing the film gate, with shutter speed controls.](images/focal-plane-curtains-accelerating.svg "interactive:images/focal-plane-curtains-accelerating.svg")
 
 ### Curtain travel time
 
@@ -78,7 +80,7 @@ The frame is also not exposed all at once. At fast speeds, the top of the frame 
 
 The horizontal shutter is the older of the two designs and almost all designs appearing in 35mm cameras are based on the original design from 1914 by Oskar Barnack. Its two curtains are flexible and roll up like blinds, and they cross the long side of the frame, 36 mm, from side to side.
 
-<!-- Photo of roller shutter -->
+<!-- TODO: Photo of roller shutter -->
 
 ### Construction
 
@@ -86,7 +88,7 @@ Each curtain runs between two rollers on opposite sides of the gate: a drive rol
 
 The curtains are usually rubberised cloth. Some cameras, such as the Nikon F, F2 and F3 and some Canon rangefinders, use thin titanium foil instead, which is lighter, stronger and unharmed by sunlight focused through the lens. The mechanism is the same either way.
 
-<!-- Photo of different types of roller shutetr material -->
+<!-- Photo of different types of roller shutter material -->
 
 ### Travel and tension
 
@@ -113,7 +115,7 @@ When the shutter is at rest or being cocked, the curtains overlap at their edges
 
 The vertical metal shutter replaces the flexible curtains with sets of thin, stiff metal blades that travel across the short side of the frame, 24 mm, from top to bottom. The design was popularised by the Copal Square shutter of the 1960s, used in cameras such as the Nikkormat, and became the standard focal-plane design in later SLRs.
 
-<!-- Photo of a shutter, possibly also a disassembled shutter -->
+<!-- TODO: Photo of a shutter, possibly also a disassembled shutter -->
 
 ### Construction
 
@@ -133,7 +135,7 @@ Most vertical metal shutters were built as a complete module that drops into the
 
 Many units allow each curtain's drive spring tension to be adjusted, usually with a notched spring anchor or a ratchet on the side of the unit.
 
-<!-- Photo showing the adjustment points -->
+<!-- TODO: Photo showing the adjustment points -->
 
 ### What wears?
 

@@ -82,6 +82,9 @@ a { color: var(--accent); }
 .prose blockquote > :first-child { margin-top: 0; }
 .prose blockquote > :last-child { margin-bottom: 0; }
 .prose img { max-width: 100%; height: auto; }
+.interactive-diagram { display: block; }
+.interactive-diagram iframe { display: block; width: 100%; height: auto; border: 0; }
+.interactive-diagram-print { display: none; }
 .prose table { border-collapse: collapse; display: block; overflow-x: auto; margin: 1rem 0; }
 .prose th, .prose td { border: 1px solid var(--border); padding: 0.35rem 0.6rem; text-align: left; vertical-align: top; }
 .prose th { background: var(--panel); }
@@ -106,4 +109,6 @@ a { color: var(--accent); }
   .print-chapter { break-before: page; }
   h2, h3, h4 { break-after: avoid; }
   table, figure, img, blockquote { break-inside: avoid; }
+  .interactive-diagram iframe { display: none; }
+  .interactive-diagram-print { display: block; }
 }

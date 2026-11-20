@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-labelledby="title description">
+  <title id="title">Five-blade leaf shutter opening</title>
+  <desc id="description">Three schematic front views show five identical shutter blades pivoting around fixed pins from closed to partly open and fully open. The drive ring surrounds the blades; the linkage is omitted.</desc>
+  <defs>
+    <path id="blade" d="M 0 -88 A 88 88 0 0 1 87.52 9.2 L 0 0 Z"/>
+    <path id="blade-edge" d="M 0 -88 L 0 0" fill="none" stroke="#52616a" stroke-width="1.5"/>
+    <clipPath id="opening"><circle r="88"/></clipPath>
+    <g id="ring">
+      <circle r="104" fill="#dce4e6" stroke="#526c76" stroke-width="2"/>
+      <circle r="88" fill="#fff" stroke="#526c76" stroke-width="1.5"/>
+    </g>
+    <g id="pins" fill="#fff" stroke="#303c42" stroke-width="2">
+      <circle cx="0" cy="-88" r="3.5"/>
+      <circle cx="0" cy="-88" r="3.5" transform="rotate(72)"/>
+      <circle cx="0" cy="-88" r="3.5" transform="rotate(144)"/>
+      <circle cx="0" cy="-88" r="3.5" transform="rotate(216)"/>
+      <circle cx="0" cy="-88" r="3.5" transform="rotate(288)"/>
+    </g>
+  </defs>
+  <rect width="760" height="370" fill="#fff"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" fill="#1d2529">
+    <g font-size="21" font-weight="700" text-anchor="middle">
+      <text x="135" y="35">Closed</text>
+      <text x="380" y="35">Partly open</text>
+      <text x="625" y="35">Fully open</text>
+    </g>
+    <g stroke="#52616a" stroke-width="1.5" stroke-linejoin="round">
+      <g transform="translate(135 160)">
+        <use href="#ring"/>
+        <g clip-path="url(#opening)" stroke="none">
+          <use href="#blade" fill="#87979e"/>
+          <use href="#blade" fill="#87979e" transform="rotate(72)"/>
+          <use href="#blade" fill="#87979e" transform="rotate(144)"/>
+          <use href="#blade" fill="#87979e" transform="rotate(216)"/>
+          <use href="#blade" fill="#87979e" transform="rotate(288)"/>
+        </g>
+        <use href="#blade-edge"/>
+        <use href="#blade-edge" transform="rotate(72)"/>
+        <use href="#blade-edge" transform="rotate(144)"/>
+        <use href="#blade-edge" transform="rotate(216)"/>
+        <use href="#blade-edge" transform="rotate(288)"/>
+        <use href="#pins"/>
+      </g>
+      <g transform="translate(380 160)">
+        <use href="#ring"/>
+        <g clip-path="url(#opening)" stroke="none">
+          <use href="#blade" fill="#87979e" transform="rotate(-20 0 -88)"/>
+          <g transform="rotate(72)"><use href="#blade" fill="#87979e" transform="rotate(-20 0 -88)"/></g>
+          <g transform="rotate(144)"><use href="#blade" fill="#87979e" transform="rotate(-20 0 -88)"/></g>
+          <g transform="rotate(216)"><use href="#blade" fill="#87979e" transform="rotate(-20 0 -88)"/></g>
+          <g transform="rotate(288)"><use href="#blade" fill="#87979e" transform="rotate(-20 0 -88)"/></g>
+        </g>
+        <use href="#blade-edge" transform="rotate(-20 0 -88)"/>
+        <g transform="rotate(72)"><use href="#blade-edge" transform="rotate(-20 0 -88)"/></g>
+        <g transform="rotate(144)"><use href="#blade-edge" transform="rotate(-20 0 -88)"/></g>
+        <g transform="rotate(216)"><use href="#blade-edge" transform="rotate(-20 0 -88)"/></g>
+        <g transform="rotate(288)"><use href="#blade-edge" transform="rotate(-20 0 -88)"/></g>
+        <use href="#pins"/>
+      </g>
+      <g transform="translate(625 160)">
+        <use href="#ring"/>
+        <g clip-path="url(#opening)" stroke="none">
+          <use href="#blade" fill="#87979e" transform="rotate(-55 0 -88)"/>
+          <g transform="rotate(72)"><use href="#blade" fill="#87979e" transform="rotate(-55 0 -88)"/></g>
+          <g transform="rotate(144)"><use href="#blade" fill="#87979e" transform="rotate(-55 0 -88)"/></g>
+          <g transform="rotate(216)"><use href="#blade" fill="#87979e" transform="rotate(-55 0 -88)"/></g>
+          <g transform="rotate(288)"><use href="#blade" fill="#87979e" transform="rotate(-55 0 -88)"/></g>
+        </g>
+        <use href="#blade-edge" transform="rotate(-55 0 -88)"/>
+        <g transform="rotate(72)"><use href="#blade-edge" transform="rotate(-55 0 -88)"/></g>
+        <g transform="rotate(144)"><use href="#blade-edge" transform="rotate(-55 0 -88)"/></g>
+        <g transform="rotate(216)"><use href="#blade-edge" transform="rotate(-55 0 -88)"/></g>
+        <g transform="rotate(288)"><use href="#blade-edge" transform="rotate(-55 0 -88)"/></g>
+        <use href="#pins"/>
+      </g>
+    </g>
+    <g font-size="17" fill="#303c42">
+      <path d="M 105 232 L 67 276" fill="none" stroke="#526c76" stroke-width="1.5"/>
+      <text x="22" y="294">Blade</text>
+      <path d="M 432 231 L 405 276" fill="none" stroke="#526c76" stroke-width="1.5"/>
+      <text x="380" y="294" text-anchor="middle">Blade pivot pin</text>
+      <path d="M 663 257 L 690 276" fill="none" stroke="#526c76" stroke-width="1.5"/>
+      <text x="738" y="294" text-anchor="end">Drive ring</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" role="group" aria-labelledby="title description">
+  <title id="title">Interactive focal-plane shutter with accelerating curtains</title>
+  <desc id="description">Click a speed button to see both curtains accelerate from rest at one hundredth of real speed. Both follow the same gentler accelerating profile, with the closing curtain delayed by the exposure time. The slit widens during travel, but every point receives the same exposure time. This is an illustrative model, not a measured camera profile. Controls work when this SVG is opened directly or in an iframe, not as an image.</desc>
+  <defs>
+    <clipPath id="gate-clip"><rect width="360" height="240"/></clipPath>
+    <marker id="motion" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 9 4.5 L 0 9 Z" fill="#fff"/>
+    </marker>
+  </defs>
+  <style>
+    .button { cursor: pointer; }
+    .button rect { fill: #f3f2ef; stroke: #64757c; stroke-width: 1.5; }
+    .button[aria-pressed="true"] rect { fill: #dce4e6; stroke: #303c42; stroke-width: 2.5; }
+    .button:focus rect { stroke: #a33b17; stroke-width: 3; }
+    .button text { pointer-events: none; }
+    @media print { .controls { display: none; } }
+  </style>
+  <rect width="760" height="480" fill="#fff"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" fill="#303c42">
+    <text x="32" y="34" font-size="22" font-weight="700">Focal plane shutter</text>
+    <text x="32" y="60" font-size="16">1/125s sync speed, 8ms travel time. Slowed down 100x</text>
+    <g transform="translate(200 84)">
+      <rect width="360" height="240" fill="#f3e5c7"/>
+      <rect id="opening" width="360" height="240" fill="#a33b17"/>
+      <rect id="closing" width="0" height="240" fill="#526c76"/>
+      <g clip-path="url(#gate-clip)">
+        <line id="opening-arrow" x1="30" y1="120" x2="90" y2="120" stroke="#fff" stroke-width="3" marker-end="url(#motion)" visibility="hidden"/>
+        <line id="closing-arrow" x1="-90" y1="120" x2="-30" y2="120" stroke="#fff" stroke-width="3" marker-end="url(#motion)" visibility="hidden"/>
+      </g>
+      <rect width="360" height="240" fill="none" stroke="#303c42" stroke-width="3"/>
+    </g>
+    <text id="timing" x="200" y="352" font-size="14">Real time: 0.0 ms</text>
+    <text id="status" x="560" y="352" text-anchor="end" font-size="14">Closed before exposure</text>
+    <g class="controls" font-size="17" text-anchor="middle">
+      <text x="180" y="380" font-size="16">Slow speeds</text>
+      <text x="375" y="380" font-size="16">Sync speed</text>
+      <text x="570" y="380" font-size="16">Fast speeds</text>
+      <g class="button" data-speed="30" role="button" tabindex="0" aria-label="Exposure 1/30 second" aria-pressed="false" transform="translate(60 394)">
+        <rect width="110" height="42" rx="5"/><text x="55" y="27">1/30 s</text>
+      </g>
+      <g class="button" data-speed="60" role="button" tabindex="0" aria-label="Exposure 1/60 second" aria-pressed="false" transform="translate(190 394)">
+        <rect width="110" height="42" rx="5"/><text x="55" y="27">1/60 s</text>
+      </g>
+      <g class="button" data-speed="125" role="button" tabindex="0" aria-label="Exposure 1/125 second" aria-pressed="true" transform="translate(320 394)">
+        <rect width="110" height="42" rx="5"/><text x="55" y="27">1/125 s</text>
+      </g>
+      <g class="button" data-speed="500" role="button" tabindex="0" aria-label="Exposure 1/500 second" aria-pressed="false" transform="translate(450 394)">
+        <rect width="110" height="42" rx="5"/><text x="55" y="27">1/500 s</text>
+      </g>
+      <g class="button" data-speed="1000" role="button" tabindex="0" aria-label="Exposure 1/1000 second" aria-pressed="false" transform="translate(580 394)">
+        <rect width="110" height="42" rx="5"/><text x="55" y="27">1/1000 s</text>
+      </g>
+    </g>
+    <g font-size="14" transform="translate(0 -36)">
+      <rect x="102" y="486" width="16" height="14" fill="#a33b17"/><text x="126" y="498">Opening curtain</text>
+      <rect x="306" y="486" width="16" height="14" fill="#526c76"/><text x="330" y="498">Closing curtain</text>
+      <rect x="510" y="486" width="16" height="14" fill="#f3e5c7" stroke="#a98c53"/><text x="534" y="498">Exposed film</text>
+    </g>
+  </g>
+  <script><![CDATA[
+    const travelMs = 8;
+    const slowdown = 100;
+    const gateWidth = 360;
+    const opening = document.getElementById("opening");
+    const closing = document.getElementById("closing");
+    const status = document.getElementById("status");
+    const timing = document.getElementById("timing");
+    const speedButtons = [...document.querySelectorAll("[data-speed]")];
+    let exposureMs = 8;
+    let elapsed = 0;
+    let previousTime = null;
+    let frame = null;
+
+    function curtainPosition(timeMs) {
+      const progress = Math.max(0, Math.min(1, timeMs / travelMs));
+      return gateWidth * Math.pow(progress, 1.5);
+    }
+
+    function render() {
+      const openingPosition = curtainPosition(elapsed);
+      const closingPosition = curtainPosition(elapsed - exposureMs);
+      opening.setAttribute("x", openingPosition);
+      opening.setAttribute("width", gateWidth - openingPosition);
+      closing.setAttribute("width", closingPosition);
+      const arrows = [
+        ["opening-arrow", openingPosition + 30, openingPosition + 90, elapsed > 0 && elapsed < travelMs],
+        ["closing-arrow", closingPosition - 90, closingPosition - 30, elapsed > exposureMs && elapsed < exposureMs + travelMs],
+      ];
+      for (const [id, left, right, moving] of arrows) {
+        const arrow = document.getElementById(id);
+        arrow.setAttribute("x1", left);
+        arrow.setAttribute("x2", right);
+        arrow.setAttribute("visibility", moving ? "visible" : "hidden");
+      }
+      const phase = elapsed === 0 ? "Closed before exposure"
+        : closingPosition === gateWidth ? "Closed after exposure"
+        : openingPosition === gateWidth && closingPosition === 0 ? "Whole frame uncovered"
+        : closingPosition === 0 ? "Opening"
+        : openingPosition === gateWidth ? "Closing" : "Slit crossing";
+      timing.textContent = `Real time: ${elapsed.toFixed(1)} ms`;
+      status.textContent = phase;
+    }
+
+    function stop() {
+      if (frame !== null) cancelAnimationFrame(frame);
+      frame = null;
+      previousTime = null;
+    }
+
+    function tick(time) {
+      if (previousTime !== null) elapsed = Math.min(exposureMs + travelMs, elapsed + (time - previousTime) / slowdown);
+      previousTime = time;
+      render();
+      if (elapsed >= exposureMs + travelMs) stop();
+      else frame = requestAnimationFrame(tick);
+    }
+
+    function activate(button, action) {
+      button.addEventListener("click", action);
+      button.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          action();
+        }
+      });
+    }
+
+    for (const button of speedButtons) {
+      activate(button, () => {
+        stop();
+        exposureMs = 1000 / Number(button.dataset.speed);
+        elapsed = 0;
+        for (const other of speedButtons) other.setAttribute("aria-pressed", String(other === button));
+        render();
+        frame = requestAnimationFrame(tick);
+      });
+    }
+    document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+    render();
+  ]]></script>
+</svg>
