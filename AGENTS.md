@@ -19,6 +19,7 @@ A film camera repair reference site. It explains *why* cameras behave as they do
 | In-depth Guides | `content/in-depth-guides/<camera>/` | One flat folder per camera, named `brand-model` (e.g. `nikon-fe`), with a camera page (`index.md`) and the deep-dive guide under `guide/` |
 | Workshop | `content/workshop/` | Tools and bench, shutter testing, meter calibration, collimators, building a tester |
 | Projects | `content/projects/` | Build logs, kept apart from the reference |
+| Repair logs | `content/repair-logs/` | Records of real repairs, one page per repair, named `brand-model-short-description` |
 | Reference | `content/reference/` | Glossary, battery chart, lubricant chart, manual archive links, printable test sheets |
 
 Each section and sub-section has an `index.md` listing its pages. Add new pages to the relevant index.
@@ -37,6 +38,8 @@ Every page has YAML front matter with `title`, `type` and `published` (`true` or
 2. **Technique** (`type: technique`), a skill: what it achieves; the principle (linked to its concept page); tools and materials with substitutes; method, one photo or diagram per step; checking the result by measurement; variations between mechanism types.
 3. **Camera** (`type: camera`), the hub for a model: identity; design summary linking to concept pages; reference values; links into the deep-dive guide; downloads, parts and donor compatibility.
 4. **Project** (`type: project`), a build log: goal and design decisions; how it works; build and fitting; test results against the original.
+
+5. **Repair log** (`type: repair-log`, `collection: repair-log`), a record of one repair: a summary table (camera, date, cause, fix, result); symptoms; diagnosis (the reasoning, then the checks and readings in order); cause; fix; results measured afterwards; lessons. Link to the camera page and to the guide pages that explain the fault. List each log on its camera page under "Repair logs".
 
 Section indexes use `type: section`; Start here and Reference pages use `type: page`.
 
@@ -68,6 +71,8 @@ Ground rules:
 - A fixed set of warning callouts: spring tension, glued parts, fragile flex, point of no return.
 - Shutter accuracy in stops (EV error), not just milliseconds.
 - Photos: neutral background, scale reference, screw maps overlaid.
+- Photo files: originals stay in `raw-images/` (not committed). Import each photo used into the page's `images/` folder at 1800 px wide, about 85% JPEG quality, with metadata stripped, and give it a descriptive name (`wind-lever-leatherette.jpg`, not `DSC00001.JPG`). Write it as a normal image: the alt text describes the photo, the title is the caption. The build makes the resized versions and the viewer.
+- Photo annotations: an optional `<name>.annotations.json` beside the photo holds numbered marks (`circle`, `arrow`, `rect`; `style: warning` for warning callouts) in the photo's pixel coordinates, with its `source` file, `width` and `height`. Labels go in the caption key, never as text on the photo. Rendering is in `site/lib/overlay.js`.
 - Camera material lists the variants it was checked on.
 - Factory service manuals: link to existing archives; don't re-host scans or reuse their images. Paraphrase; redraw diagrams (SVG preferred).
 - Stub pages carry `<!-- Plan: ... -->` comments describing what each section should cover. Replace them as you write.

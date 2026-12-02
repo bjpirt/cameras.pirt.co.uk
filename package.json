@@ -13,6 +13,7 @@
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
-    "markdown-it-anchor": "^10.1.0"
+    "markdown-it-anchor": "^10.1.0",
+    "sharp": "^0.35.6"
   }
 }

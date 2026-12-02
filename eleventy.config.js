@@ -1,8 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import markdownItAnchor from "markdown-it-anchor";
+import sharp from "sharp";
+import { renderOverlay, renderKey } from "./site/lib/overlay.js";
 
 const INPUT_DIR = "content";
+const OUTPUT_DIR = "_site";
 const ASSET_EXTENSIONS = "png,jpg,jpeg,gif,svg,webp,avif,pdf";
 
 // Sources are written with relative links to other .md files and to images
@@ -69,12 +72,28 @@ function rewriteLinksPlugin(md) {
       }
     };
     walk(state.tokens);
+
+    // A photo on a line of its own renders as a <figure>, which can't sit inside a <p>.
+    for (let i = 0; i + 2 < state.tokens.length; i++) {
+      const [open, inline, close] = state.tokens.slice(i, i + 3);
+      if (open.type !== "paragraph_open" || inline.type !== "inline" || close.type !== "paragraph_close") continue;
+      const children = inline.children || [];
+      if (children.length === 1 && children[0].type === "image" && photoSourcePath(children[0].attrGet("src"))) {
+        open.hidden = true;
+        close.hidden = true;
+      }
+    }
   });
 
   const renderImage = md.renderer.rules.image;
   md.renderer.rules.image = (tokens, index, options, env, renderer) => {
     const token = tokens[index];
     const title = token.attrGet("title") || "";
+    const photoPath = photoSourcePath(token.attrGet("src"));
+    if (photoPath && !title.startsWith("interactive:")) {
+      const alt = renderer.renderInlineAsText(token.children, options, env);
+      return renderPhoto(token.attrGet("src"), photoPath, alt, title, md.utils.escapeHtml);
+    }
     if (!title.startsWith("interactive:")) return renderImage(tokens, index, options, env, renderer);
 
     const src = token.attrGet("src");
@@ -90,6 +109,87 @@ function rewriteLinksPlugin(md) {
     const alt = md.utils.escapeHtml(renderer.renderInlineAsText(token.children, options, env));
     return `<span class="interactive-diagram"><iframe src="${md.utils.escapeHtml(src)}" title="${alt}" sandbox="allow-scripts" width="${viewBox[1]}" height="${viewBox[2]}" style="aspect-ratio: ${viewBox[1]} / ${viewBox[2]}"></iframe><img class="interactive-diagram-print" src="${md.utils.escapeHtml(fallback)}" alt="${alt}"></span>`;
   };
+}
+
+// Photos: every JPEG under content/ renders as a figure with resized versions
+// and opens in the photo viewer (site/assets/photo-viewer.js). An optional
+// `<name>.annotations.json` beside it adds an SVG overlay of numbered marks and
+// a key in the caption (see site/lib/overlay.js).
+
+const PHOTO_PATTERN = /\.jpe?g$/i;
+const PHOTO_SIZES = "(min-width: 50rem) 46rem, 100vw";
+// Source path -> { width, height }, filled in before each build.
+const photoDimensions = new Map();
+
+// The content/ path of a local photo from its resolved root-relative src, or null.
+function photoSourcePath(src) {
+  if (!src || !src.startsWith("/") || src.startsWith("//") || !PHOTO_PATTERN.test(src)) return null;
+  const file = path.join(INPUT_DIR, decodeURI(src.slice(1)));
+  return fs.existsSync(file) ? file : null;
+}
+
+const sidecarPath = (photoPath) => photoPath.replace(PHOTO_PATTERN, ".annotations.json");
+const variantUrl = (src, width, ext) => src.replace(PHOTO_PATTERN, `-${width}.${ext}`);
+
+function readSidecar(photoPath) {
+  const file = sidecarPath(photoPath);
+  if (!fs.existsSync(file)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch (error) {
+    throw new Error(`Invalid annotation sidecar ${file}: ${error.message}`);
+  }
+}
+
+function renderPhoto(src, photoPath, alt, caption, escape) {
+  const sidecar = readSidecar(photoPath);
+  const size = photoDimensions.get(photoPath) || (sidecar && { width: sidecar.width, height: sidecar.height });
+  const dims = size ? ` width="${size.width}" height="${size.height}"` : "";
+  const ratio = size ? ` style="--photo-ratio: ${size.width} / ${size.height}"` : "";
+  const overlay = sidecar ? renderOverlay(sidecar) : "";
+  const key = sidecar ? renderKey(sidecar) : "";
+  const figcaption = caption || key ? `<figcaption>${caption ? `<span class="photo-caption">${escape(caption)}</span>` : ""}${key}</figcaption>` : "";
+  return (
+    `<figure class="photo">` +
+    `<a class="photo-frame" href="${escape(src)}"${ratio}>` +
+    `<picture>` +
+    `<source type="image/webp" srcset="${escape(variantUrl(src, 900, "webp"))} 900w, ${escape(variantUrl(src, 1800, "webp"))} 1800w" sizes="${PHOTO_SIZES}">` +
+    `<img src="${escape(variantUrl(src, 900, "jpg"))}" srcset="${escape(variantUrl(src, 900, "jpg"))} 900w, ${escape(src)} 1800w" sizes="${PHOTO_SIZES}"${dims} alt="${escape(alt)}" loading="lazy" decoding="async">` +
+    `</picture>` +
+    overlay +
+    `</a>` +
+    figcaption +
+    `</figure>`
+  );
+}
+
+function findPhotos(dir = INPUT_DIR) {
+  return fs
+    .readdirSync(dir, { recursive: true })
+    .map((entry) => path.join(dir, entry))
+    .filter((file) => PHOTO_PATTERN.test(file) && fs.statSync(file).isFile());
+}
+
+const isFresh = (output, sourceMtime) => fs.existsSync(output) && fs.statSync(output).mtimeMs >= sourceMtime;
+
+// Writes <name>-900.jpg, <name>-900.webp and <name>-1800.webp beside each photo's
+// output path. The 1800-pixel JPEG is the original, copied by the passthrough copy.
+async function buildPhotoVariants() {
+  for (const photo of findPhotos()) {
+    const meta = await sharp(photo).metadata();
+    photoDimensions.set(photo, { width: meta.width, height: meta.height });
+    const sourceMtime = fs.statSync(photo).mtimeMs;
+    const outBase = path.join(OUTPUT_DIR, path.relative(INPUT_DIR, photo)).replace(PHOTO_PATTERN, "");
+    fs.mkdirSync(path.dirname(outBase), { recursive: true });
+    const variants = [
+      [`${outBase}-900.jpg`, (img) => img.resize({ width: 900 }).jpeg({ quality: 80, mozjpeg: true })],
+      [`${outBase}-900.webp`, (img) => img.resize({ width: 900 }).webp({ quality: 80 })],
+      [`${outBase}-1800.webp`, (img) => img.resize({ width: 1800, withoutEnlargement: true }).webp({ quality: 82 })],
+    ];
+    for (const [output, encode] of variants) {
+      if (!isFresh(output, sourceMtime)) await encode(sharp(photo).rotate()).toFile(output);
+    }
+  }
 }
 
 // Each section's index comes before its children, then numbered pages sort by path.
@@ -129,6 +229,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy(`${INPUT_DIR}/**/*.{${ASSET_EXTENSIONS}}`);
   eleventyConfig.addPassthroughCopy({ "site/assets": "assets" });
   eleventyConfig.addWatchTarget("site/assets/");
+  eleventyConfig.addWatchTarget("site/lib/");
+  eleventyConfig.addWatchTarget(`${INPUT_DIR}/**/*.annotations.json`);
 
   eleventyConfig.addGlobalData("layout", "layouts/page.njk");
 
@@ -235,10 +337,11 @@ export default function (eleventyConfig) {
     },
   );
 
-  eleventyConfig.on("eleventy.before", () => {
+  eleventyConfig.on("eleventy.before", async () => {
     brokenLinks.clear();
     pageLinks.clear();
     unpublished.clear();
+    await buildPhotoVariants();
   });
 
   eleventyConfig.on("eleventy.after", () => {
