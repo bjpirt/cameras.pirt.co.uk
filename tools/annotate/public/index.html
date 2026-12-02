@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo annotations</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body class="annotate">
+  <header class="bar">
+    <strong class="bar-title">Photo annotations</strong>
+    <input id="page-filter" type="search" placeholder="Filter pages" aria-label="Filter pages">
+    <select id="page-select" aria-label="Page"></select>
+    <span id="status" role="status" aria-live="polite"></span>
+  </header>
+
+  <main class="panes">
+    <aside class="outline" aria-label="Page outline">
+      <div id="outline"></div>
+    </aside>
+
+    <section class="workspace" aria-label="Photo">
+      <div class="toolbar" role="toolbar" aria-label="Tools">
+        <div class="tool-group" id="tools">
+          <button type="button" data-tool="select" title="Select and move (V)">Select <kbd>V</kbd></button>
+          <button type="button" data-tool="circle" title="Draw a circle (C)">Circle <kbd>C</kbd></button>
+          <button type="button" data-tool="arrow" title="Draw an arrow (A)">Arrow <kbd>A</kbd></button>
+          <button type="button" data-tool="rect" title="Draw a box (B)">Box <kbd>B</kbd></button>
+          <button type="button" id="numbering" title="Give new marks a number (N)">Numbered <kbd>N</kbd></button>
+        </div>
+        <div class="tool-group" id="preview">
+          <button type="button" data-preview="fit" title="Fit the photo to the window">Fit</button>
+          <button type="button" data-preview="900" title="The size it appears in the page">Page</button>
+          <button type="button" data-preview="390" title="Phone width">Phone</button>
+        </div>
+        <div class="tool-group">
+          <button type="button" id="undo" title="Undo (Ctrl+Z)">Undo</button>
+          <button type="button" id="redo" title="Redo (Shift+Ctrl+Z)">Redo</button>
+          <button type="button" id="save" class="primary" title="Save marks (Ctrl+S)">Save</button>
+          <span id="dirty" class="dirty" hidden>Unsaved</span>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <p class="empty" id="empty">Choose a page, then a photo or a placeholder from the outline.</p>
+        <div class="frame" id="frame" hidden>
+          <img id="photo" alt="">
+          <div id="overlay-host" class="overlay-host"></div>
+          <svg id="edit-layer" class="edit-layer" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="key-preview" id="key-preview"></div>
+      </div>
+    </section>
+
+    <aside class="inspector" aria-label="Inspector">
+      <div id="inspector-empty" class="empty">No photo open.</div>
+      <div id="inspector" hidden>
+        <h2 class="file-name" id="file-name"></h2>
+        <label class="field">Alt text <span class="hint">describes the photo</span>
+          <textarea id="alt" rows="3"></textarea>
+        </label>
+        <label class="field">Caption
+          <input id="caption" type="text">
+        </label>
+        <div class="marks-head">
+          <h3>Marks</h3>
+          <button type="button" id="renumber" title="Number the numbered marks 1, 2, 3… in list order">Renumber</button>
+        </div>
+        <ol class="marks" id="marks"></ol>
+        <p class="hint" id="marks-empty">Draw a circle, arrow or box on the photo.</p>
+        <button type="button" id="insert-after" class="secondary">Add a photo after this one…</button>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="import-dialog" class="import-dialog" aria-labelledby="import-title">
+    <form method="dialog" id="import-form">
+      <header class="import-head">
+        <h2 id="import-title">Import a photo</h2>
+        <p id="import-context" class="hint"></p>
+        <button type="button" class="close" id="import-close" aria-label="Close">×</button>
+      </header>
+      <div class="import-body">
+        <div class="raw-grid" id="raw-grid" role="listbox" aria-label="Raw photos"></div>
+        <div class="import-side">
+          <img id="raw-preview" class="raw-preview" alt="" hidden>
+          <label class="field">File name
+            <span class="name-input"><input id="import-name" type="text" required pattern="[a-z0-9][a-z0-9-]*" autocomplete="off"><span>.jpg</span></span>
+          </label>
+          <label class="field">Alt text
+            <textarea id="import-alt" rows="3" required></textarea>
+          </label>
+          <label class="field">Caption
+            <input id="import-caption" type="text">
+          </label>
+          <p class="hint">Imported at 1800 pixels wide, 85% quality, with camera metadata removed.</p>
+          <button type="submit" id="import-go" class="primary" value="import">Import</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

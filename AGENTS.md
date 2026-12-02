@@ -72,7 +72,8 @@ Ground rules:
 - Shutter accuracy in stops (EV error), not just milliseconds.
 - Photos: neutral background, scale reference, screw maps overlaid.
 - Photo files: originals stay in `raw-images/` (not committed). Import each photo used into the page's `images/` folder at 1800 px wide, about 85% JPEG quality, with metadata stripped, and give it a descriptive name (`wind-lever-leatherette.jpg`, not `DSC00001.JPG`). Write it as a normal image: the alt text describes the photo, the title is the caption. The build makes the resized versions and the viewer.
-- Photo annotations: an optional `<name>.annotations.json` beside the photo holds numbered marks (`circle`, `arrow`, `rect`; `style: warning` for warning callouts) in the photo's pixel coordinates, with its `source` file, `width` and `height`. Labels go in the caption key, never as text on the photo. Rendering is in `site/lib/overlay.js`.
+- Photo annotations: an optional `<name>.annotations.json` beside the photo holds marks (`circle`, `arrow`, `rect`; `style: warning` for warning callouts) in the photo's pixel coordinates, each with an optional number `n`, plus its `source` file, `width` and `height`. Labels go in the caption key against their number, never as text on the photo; an unnumbered mark has no badge and no key entry. Rendering is in `site/lib/overlay.js`.
+- Photo editor: `npm run annotate` opens a local app (http://127.0.0.1:4400/) for importing photos from `raw-images/` into a page, filling `<!-- TODO: Photo: … -->` placeholders, editing alt text and captions, and drawing the marks. Run `npm start` alongside it to see the result on the site.
 - Camera material lists the variants it was checked on.
 - Factory service manuals: link to existing archives; don't re-host scans or reuse their images. Paraphrase; redraw diagrams (SVG preferred).
 - Stub pages carry `<!-- Plan: ... -->` comments describing what each section should cover. Replace them as you write.

@@ -20,7 +20,8 @@ export function numberedMarks(data) {
     .sort((a, b) => (a.n ?? Infinity) - (b.n ?? Infinity));
 }
 
-function badgePosition(mark) {
+// Where a mark's number badge sits: its own `badge` point, or a default by the shape.
+export function badgePosition(mark) {
   if (Array.isArray(mark.badge)) return mark.badge;
   switch (mark.type) {
     case "circle":
@@ -93,10 +94,11 @@ export function renderOverlay(data) {
   return `<svg class="photo-overlay" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true" focusable="false">${parts.join("")}</svg>`;
 }
 
-// The caption key: one list item per labelled mark, numbered to match the badges.
+// The caption key: one list item per numbered, labelled mark, matching the badges.
+// Marks without a number have no badge, so they have nothing to key against.
 export function renderKey(data) {
   const items = numberedMarks(data)
-    .filter((mark) => mark.label)
-    .map((mark) => `<li${mark.n != null ? ` value="${escapeXml(mark.n)}"` : ""}>${escapeXml(mark.label)}</li>`);
+    .filter((mark) => mark.n != null && mark.label)
+    .map((mark) => `<li value="${escapeXml(mark.n)}">${escapeXml(mark.label)}</li>`);
   return items.length ? `<ol class="photo-key">${items.join("")}</ol>` : "";
 }
