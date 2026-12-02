@@ -88,7 +88,7 @@ Each curtain runs between two rollers on opposite sides of the gate: a drive rol
 
 The curtains are usually rubberised cloth. Some cameras, such as the Nikon F, F2 and F3 and some Canon rangefinders, use thin titanium foil instead, which is lighter, stronger and unharmed by sunlight focused through the lens. The mechanism is the same either way.
 
-<!-- Photo of different types of roller shutter material -->
+<!-- TODO: Photo of different types of roller shutter material -->
 
 ### Travel and tension
 
@@ -96,7 +96,7 @@ Because the curtains cross 36 mm and have to accelerate a roller as well as thei
 
 The force on each curtain comes from how far its spring is wound before cocking, called the initial tension. One end of each spring is fixed to a shaft that can be turned to change the initial tension. The shaft is held by a ratchet and pawl, a toothed detent wheel or a worm gear, so it can be set in small steps and stays where it is put. More tension makes a curtain travel faster; less makes it slower.
 
-<!-- Couple of photos of the tensioning adjustment points -->
+<!-- TODO: Couple of photos of the tensioning adjustment points -->
 
 ### Brakes and light-tightness
 

@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1006" role="img" aria-labelledby="title description">
+  <title id="title">Nikon FE firing sequence</title>
+  <desc id="description">Timing chart of the Nikon FE from pulling the wind lever out to pushing it back in, with thirteen events across the top. The lever switch is on throughout. Winding closes the trigger switch. When the mirror starts to rise the mirror switch opens, freezing the memory, and the shutter switch closes, powering the timing stage and energising the magnet. 24 ms later the trigger switch opens just before the first curtain runs, and the timing ramp on ICA pin 6 starts to fall logarithmically from +V. When it reaches the selected speed voltage the magnet lets go and the second curtain runs. X sync is on from the first curtain finishing until just after the second curtain finishes. About 14 ms after the magnet lets go the mirror is down, the shutter switch opens and the mirror switch closes, so the memory tracks the light again.</desc>
+  <style>
+  svg { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .title { font-size: 20px; font-weight: 700; fill: #1d2529; }
+  .note { font-size: 11.5px; fill: #5f6368; }
+  .group { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; fill: #5f6368; }
+  .grule { stroke: #c9ced2; stroke-width: 1; }
+  .evlab { font-size: 12px; fill: #1d2529; }
+  .evdot { fill: #2b3236; }
+  .ev { stroke: #d5dade; stroke-width: 1; stroke-dasharray: 3 4; }
+  .rowlab { font-size: 13px; font-weight: 700; fill: #1d2529; }
+  .rowsub { font-size: 11px; fill: #5f6368; }
+  .lvl { font-size: 10.5px; fill: #5f6368; }
+  .on { fill: #2b3236; }
+  .off { stroke: #9aa0a4; stroke-width: 1.5; }
+  .mech { fill: #1c6e8c; }
+  .trace { fill: none; stroke: #1c6e8c; stroke-width: 2.5; stroke-linejoin: round; }
+  .etrace { fill: none; stroke: #a33b17; stroke-width: 2.5; stroke-linejoin: round; }
+  .edot { fill: #a33b17; }
+  .thresh { stroke: #a33b17; stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .elec { fill: #a33b17; }
+  .track { fill: #f3d9cf; stroke: #a33b17; stroke-width: 1; }
+  .held { fill: #a33b17; }
+  .intext { font-size: 11px; font-weight: 600; fill: #7a2a10; }
+  .intextw { font-size: 11px; font-weight: 600; fill: #fff; }
+  .inote { font-size: 11px; fill: #3b4248; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+  .brk { fill: none; stroke: #2b3236; stroke-width: 1.5; }
+  .brklab { font-size: 13px; font-weight: 700; fill: #1d2529; }
+  </style>
+  <rect width="1200" height="1006" fill="#fff"/>
+  <line class="ev" x1="300" y1="198" x2="300" y2="852"/>
+  <line class="ev" x1="372" y1="198" x2="372" y2="852"/>
+  <line class="ev" x1="444" y1="198" x2="444" y2="852"/>
+  <line class="ev" x1="516" y1="198" x2="516" y2="852"/>
+  <line class="ev" x1="588" y1="198" x2="588" y2="852"/>
+  <line class="ev" x1="660" y1="198" x2="660" y2="852"/>
+  <line class="ev" x1="732" y1="198" x2="732" y2="852"/>
+  <line class="ev" x1="804" y1="198" x2="804" y2="852"/>
+  <line class="ev" x1="876" y1="198" x2="876" y2="852"/>
+  <line class="ev" x1="948" y1="198" x2="948" y2="852"/>
+  <line class="ev" x1="1020" y1="198" x2="1020" y2="852"/>
+  <line class="ev" x1="1092" y1="198" x2="1092" y2="852"/>
+  <line class="ev" x1="1164" y1="198" x2="1164" y2="852"/>
+  <text class="evlab" x="304" y="186" transform="rotate(-90 304 186)">Lever pulled out</text>
+  <circle class="evdot" cx="300" cy="194" r="3"/>
+  <text class="evlab" x="376" y="186" transform="rotate(-90 376 186)">Wind starts</text>
+  <circle class="evdot" cx="372" cy="194" r="3"/>
+  <text class="evlab" x="448" y="186" transform="rotate(-90 448 186)">Wind finished</text>
+  <circle class="evdot" cx="444" cy="194" r="3"/>
+  <text class="evlab" x="520" y="186" transform="rotate(-90 520 186)">Release pressed</text>
+  <circle class="evdot" cx="516" cy="194" r="3"/>
+  <text class="evlab" x="592" y="186" transform="rotate(-90 592 186)">Mirror starts to rise</text>
+  <circle class="evdot" cx="588" cy="194" r="3"/>
+  <text class="evlab" x="664" y="186" transform="rotate(-90 664 186)">Mirror up</text>
+  <circle class="evdot" cx="660" cy="194" r="3"/>
+  <text class="evlab" x="736" y="186" transform="rotate(-90 736 186)">1st curtain starts</text>
+  <circle class="evdot" cx="732" cy="194" r="3"/>
+  <text class="evlab" x="808" y="186" transform="rotate(-90 808 186)">1st curtain finished</text>
+  <circle class="evdot" cx="804" cy="194" r="3"/>
+  <text class="evlab" x="880" y="186" transform="rotate(-90 880 186)">2nd curtain starts</text>
+  <circle class="evdot" cx="876" cy="194" r="3"/>
+  <text class="evlab" x="952" y="186" transform="rotate(-90 952 186)">2nd curtain finished</text>
+  <circle class="evdot" cx="948" cy="194" r="3"/>
+  <text class="evlab" x="1024" y="186" transform="rotate(-90 1024 186)">Mirror starts down</text>
+  <circle class="evdot" cx="1020" cy="194" r="3"/>
+  <text class="evlab" x="1096" y="186" transform="rotate(-90 1096 186)">Mirror down</text>
+  <circle class="evdot" cx="1092" cy="194" r="3"/>
+  <text class="evlab" x="1168" y="186" transform="rotate(-90 1168 186)">Lever pushed in</text>
+  <circle class="evdot" cx="1164" cy="194" r="3"/>
+  <text class="title" x="24" y="34">Nikon FE: what happens when the shutter fires</text>
+  <text class="note" x="24" y="56">Mechanism, switches and circuit, from pulling the lever out to pushing it back in</text>
+  <rect class="on" x="24" y="88" width="34" height="12" rx="2"/>
+  <text class="note" x="66" y="98">switch ON (closed)</text>
+  <line class="off" x1="24" y1="122" x2="58" y2="122"/>
+  <text class="note" x="66" y="126">switch OFF (open)</text>
+  <text class="note" x="24" y="156">Events are evenly spaced: not to scale.</text>
+  <text class="group" x="24" y="220">MECHANISM</text>
+  <line class="grule" x1="24" y1="226" x2="1203.6" y2="226"/>
+  <text class="rowlab" x="24" y="255.0">Wind lever</text>
+  <text class="rowsub" x="24" y="270.0">stroke</text>
+  <line class="off" x1="260.4" y1="257.0" x2="1203.6" y2="257.0"/>
+  <rect class="mech" x="372" y="251.0" width="72" height="12" rx="2"/>
+  <text class="inote" x="408.0" y="246.0" text-anchor="middle">winding</text>
+  <text class="rowlab" x="24" y="302.0">Mirror</text>
+  <path class="trace" d="M 260.4 311.0 L 588 311.0 L 660 285.0 L 1020 285.0 L 1092 311.0 L 1203.6 311.0"/>
+  <text class="lvl" x="254.39999999999998" y="315" text-anchor="end">down</text>
+  <text class="lvl" x="254.39999999999998" y="289" text-anchor="end">up</text>
+  <text class="rowlab" x="24" y="340.0">Film gate</text>
+  <text class="rowsub" x="24" y="355.0">uncovered by the curtains</text>
+  <path class="trace" d="M 260.4 355.0 L 732 355.0 L 804 329.0 L 876 329.0 L 948 355.0 L 1203.6 355.0"/>
+  <text class="lvl" x="254.39999999999998" y="359" text-anchor="end">covered</text>
+  <text class="lvl" x="254.39999999999998" y="333" text-anchor="end">open</text>
+  <text class="group" x="24" y="384">SWITCHES</text>
+  <line class="grule" x1="24" y1="390" x2="1203.6" y2="390"/>
+  <text class="rowlab" x="24" y="419.0">L-SW</text>
+  <text class="rowsub" x="24" y="434.0">lever switch: main power</text>
+  <line class="off" x1="260.4" y1="421.0" x2="1203.6" y2="421.0"/>
+  <rect class="on" x="300" y="415.0" width="864" height="12" rx="2"/>
+  <text class="rowlab" x="24" y="457.0">M-SW</text>
+  <text class="rowsub" x="24" y="472.0">mirror switch</text>
+  <line class="off" x1="260.4" y1="459.0" x2="1203.6" y2="459.0"/>
+  <rect class="on" x="260.4" y="453.0" width="327.6" height="12" rx="2"/>
+  <rect class="on" x="1092" y="453.0" width="111.59999999999991" height="12" rx="2"/>
+  <text class="inote" x="588" y="448.0">OFF as the mirror starts to rise</text>
+  <text class="rowlab" x="24" y="495.0">S-SW</text>
+  <text class="rowsub" x="24" y="510.0">shutter switch: timing stage</text>
+  <line class="off" x1="260.4" y1="497.0" x2="1203.6" y2="497.0"/>
+  <rect class="on" x="601.0" y="491.0" width="491.0" height="12" rx="2"/>
+  <text class="inote" x="601.0" y="486.0">ON just after M-SW opens</text>
+  <text class="rowlab" x="24" y="533.0">Tr-SW</text>
+  <text class="rowsub" x="24" y="548.0">trigger switch: shorts #114</text>
+  <line class="off" x1="260.4" y1="535.0" x2="1203.6" y2="535.0"/>
+  <rect class="on" x="372" y="529.0" width="349.20000000000005" height="12" rx="2"/>
+  <text class="inote" x="721.2" y="524.0">OFF just before the 1st curtain runs</text>
+  <text class="rowlab" x="24" y="571.0">X sync</text>
+  <text class="rowsub" x="24" y="586.0">flash contact</text>
+  <line class="off" x1="260.4" y1="573.0" x2="1203.6" y2="573.0"/>
+  <rect class="on" x="804" y="567.0" width="176.39999999999998" height="12" rx="2"/>
+  <text class="rowlab" x="24" y="609.0">2nd curtain SW</text>
+  <text class="rowsub" x="24" y="624.0">motor drive signal</text>
+  <line class="off" x1="260.4" y1="611.0" x2="1203.6" y2="611.0"/>
+  <rect class="on" x="260.4" y="605.0" width="183.60000000000002" height="12" rx="2"/>
+  <rect class="on" x="969.6" y="605.0" width="233.9999999999999" height="12" rx="2"/>
+  <text class="rowlab" x="24" y="647.0">MD SW</text>
+  <text class="rowsub" x="24" y="662.0">motor drive</text>
+  <line class="off" x1="260.4" y1="649.0" x2="1203.6" y2="649.0"/>
+  <rect class="on" x="260.4" y="643.0" width="39.60000000000002" height="12" rx="2"/>
+  <rect class="on" x="1164" y="643.0" width="39.59999999999991" height="12" rx="2"/>
+  <text class="group" x="24" y="688">CIRCUIT</text>
+  <line class="grule" x1="24" y1="694" x2="1203.6" y2="694"/>
+  <text class="rowlab" x="24" y="723.0">Memory #113</text>
+  <text class="rowsub" x="24" y="738.0">ICA pin 10, in auto</text>
+  <line class="off" x1="260.4" y1="725.0" x2="1203.6" y2="725.0"/>
+  <rect class="track" x="300" y="718.0" width="288" height="14" rx="2"/>
+  <text class="intext" x="444.0" y="729.0" text-anchor="middle">tracks the light</text>
+  <rect class="held" x="588" y="718.0" width="504" height="14" rx="2"/>
+  <text class="intextw" x="840.0" y="729.0" text-anchor="middle">held: the speed is frozen</text>
+  <rect class="track" x="1092" y="718.0" width="72" height="14" rx="2"/>
+  <text class="rowlab" x="24" y="761.0">Magnet current</text>
+  <text class="rowsub" x="24" y="776.0">ICA pin 8 low</text>
+  <line class="off" x1="260.4" y1="763.0" x2="1203.6" y2="763.0"/>
+  <rect class="elec" x="601.0" y="756.0" width="275.0" height="14" rx="2"/>
+  <text class="intextw" x="738.5" y="767.0" text-anchor="middle">holding the 2nd curtain</text>
+  <text class="rowlab" x="24" y="812.0">Timing ramp</text>
+  <text class="rowsub" x="24" y="827.0">ICA pin 6</text>
+  <path class="etrace" d="M 260.4 838 L 601.0 838 L 601.0 792 L 721.2 792 L 725.1 795.4 L 728.9 797.5 L 732.8 799.1 L 736.7 800.4 L 740.6 801.4 L 744.4 802.3 L 748.3 803.0 L 752.2 803.7 L 756.0 804.3 L 759.9 804.9 L 763.8 805.4 L 767.6 805.9 L 771.5 806.3 L 775.4 806.7 L 779.2 807.1 L 783.1 807.5 L 787.0 807.8 L 790.9 808.1 L 794.7 808.4 L 798.6 808.7 L 802.5 809.0 L 806.3 809.3 L 810.2 809.5 L 814.1 809.7 L 818.0 810.0 L 821.8 810.2 L 825.7 810.4 L 829.6 810.6 L 833.4 810.8 L 837.3 811.0 L 841.2 811.2 L 845.0 811.4 L 848.9 811.6 L 852.8 811.8 L 856.6 811.9 L 860.5 812.1 L 864.4 812.2 L 868.3 812.4 L 872.1 812.6 L 876.0 812.7 L 1092 825.1 L 1092 838 L 1203.6 838"/>
+  <line class="thresh" x1="703.2" y1="812.7" x2="894.0" y2="812.7"/>
+  <circle class="edot" cx="876" cy="812.7" r="3.5"/>
+  <text class="inote" x="886" y="794">reaches the selected speed voltage:</text>
+  <text class="inote" x="886" y="808">the comparator fires and the magnet lets go</text>
+  <text class="lvl" x="254.39999999999998" y="796" text-anchor="end">+V</text>
+  <text class="lvl" x="254.39999999999998" y="842" text-anchor="end">0 V</text>
+  <text class="inote" x="607.0" y="790">held at +V</text>
+  <path class="brk" d="M 601.0 868 V 874 H 721.2 V 868"/>
+  <text class="brklab" x="661.1" y="892" text-anchor="middle">24 ms</text>
+  <text class="note" x="661.1" y="907" text-anchor="middle">mirror delay</text>
+  <path class="brk" d="M 721.2 868 V 874 H 876 V 868"/>
+  <text class="brklab" x="798.6" y="892" text-anchor="middle">the set speed</text>
+  <text class="note" x="798.6" y="907" text-anchor="middle">exposure timing</text>
+  <path class="brk" d="M 876 868 V 874 H 1092 V 868"/>
+  <text class="brklab" x="984.0" y="892" text-anchor="middle">14 ms</text>
+  <text class="note" x="984.0" y="907" text-anchor="middle">2nd curtain and mirror return</text>
+  <text class="rowlab" x="24" y="892">Measured on one body</text>
+  <text class="rowsub" x="24" y="907">oscilloscope, ICA pins 6 and 8</text>
+  <text class="note" x="24" y="940">Not shown: the memory-lock switch (ML-SW), in series with M-SW, opens while the self-timer lever is pushed towards the lens and holds the memory the same way. </text>
+  <text class="note" x="24" y="956">The M90/B changeover switch is open at M90 and B, taking the magnet out of circuit. The checker switch is on while the checker lever is held down.</text>
+  <text class="note" x="24" y="972">At fast speeds the gate is never fully open: the 2nd curtain starts before the 1st has finished, and a slit crosses the film.</text>
+  <text class="note" x="24" y="988">Order of events and switch states from the factory switch chart; circuit rows from the circuit diagram and oscilloscope captures.</text>
+</svg>

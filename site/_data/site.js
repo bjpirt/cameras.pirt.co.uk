@@ -8,5 +8,6 @@ export default {
   sections: [
     { title: "Articles", url: "/articles/" },
     { title: "In-depth Guides", url: "/in-depth-guides/" },
+    { title: "Repair logs", url: "/repair-logs/" },
   ],
 };

@@ -12,3 +12,4 @@ Start with the sections below.
 
 - [Articles](articles/index.md)
 - [In-depth Guides](in-depth-guides/index.md)
+- [Repair logs](repair-logs/index.md)

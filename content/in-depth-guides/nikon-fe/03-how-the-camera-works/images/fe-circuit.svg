@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 980" role="img" aria-labelledby="title description">
+  <title id="title">Nikon FE exposure circuit</title>
+  <desc id="description">Simplified schematic of the Nikon FE exposure circuit. The two ICs, ICA and ICB, sit in the middle. Around them are the power switch and batteries, the two photodiodes, the FRE, the meter, the timing capacitor and trigger switch, the shutter magnet and M90/B switch, the memory capacitor and its switches, the speed dial divider, and the battery check and flash circuits. Each stage can be highlighted by linking to its id: power, light, fre, computing, memory, selection, timing, magnet or check.</desc>
+  <style>
+  svg { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .w { fill: none; stroke: #2b3236; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .fillc { fill: #2b3236; }
+  .light { stroke: #94602d; stroke-width: 1.5; }
+  .shoe { fill: #fff; }
+  .dot { fill: #2b3236; }
+  .term { fill: #fff; stroke: #2b3236; stroke-width: 1.5; }
+  .ic { fill: #f3f2ef; stroke: #2b3236; stroke-width: 2.5; }
+  .blk { fill: #fff; stroke: #2b3236; stroke-width: 1.5; }
+  .bg { fill: transparent; }
+  .lab { font-size: 13px; fill: #1d2529; }
+  .note { font-size: 11.5px; fill: #5f6368; }
+  .pin { font-size: 11px; fill: #5f6368; font-variant-numeric: tabular-nums; }
+  .rail { font-size: 12px; font-weight: 600; fill: #1d2529; }
+  .zone { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; fill: #9aa0a4; }
+  .ictitle { font-size: 22px; font-weight: 700; fill: #1d2529; }
+  .icnote { font-size: 11.5px; fill: #5f6368; }
+  #arrow path { fill: #2b3236; }
+
+  /* Highlighting: link to fe-circuit.svg#memory (or any stage id) to pick out one stage. */
+  .stage, .core { transition: opacity 0.2s; }
+  svg:has(.stage:target) .stage:not(:target) { opacity: 0.18; }
+  svg:has(.stage:target) .core { opacity: 0.55; }
+  .stage:target .bg { fill: #fbefe7; }
+  .stage:target .w { stroke: #a33b17; }
+  .stage:target .fillc, .stage:target .dot { fill: #a33b17; }
+  .stage:target .term { stroke: #a33b17; }
+  .stage:target .zone { fill: #a33b17; }
+  </style>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 8 4 L 0 8 Z" style="fill: context-stroke"/></marker></defs>
+  <rect width="1200" height="980" fill="#fff"/>
+  <g class="core">
+  <rect class="ic" x="360" y="150" width="220" height="570" rx="6"/>
+  <text class="ictitle" x="470.0" y="245" text-anchor="middle">ICA</text>
+  <text class="lab" x="470.0" y="265" text-anchor="middle">M51853J</text>
+  <text class="icnote" x="470.0" y="300" text-anchor="middle">log compression</text>
+  <text class="icnote" x="470.0" y="317" text-anchor="middle">computing</text>
+  <text class="icnote" x="470.0" y="334" text-anchor="middle">meter drive</text>
+  <text class="icnote" x="470.0" y="351" text-anchor="middle">timing ramp</text>
+  <text class="icnote" x="470.0" y="368" text-anchor="middle">comparator</text>
+  <text class="icnote" x="470.0" y="385" text-anchor="middle">magnet drive</text>
+  <rect class="ic" x="760" y="420" width="200" height="300" rx="6"/>
+  <text class="ictitle" x="860.0" y="535" text-anchor="middle">ICB</text>
+  <text class="lab" x="860.0" y="555" text-anchor="middle">M51857P</text>
+  <text class="icnote" x="860.0" y="588" text-anchor="middle">speed selection</text>
+  <text class="icnote" x="860.0" y="605" text-anchor="middle">memory</text>
+  <text class="icnote" x="860.0" y="622" text-anchor="middle">battery check</text>
+  <text class="icnote" x="860.0" y="639" text-anchor="middle">flash control</text>
+  </g>
+  <g class="stage" id="power">
+  <rect class="bg" x="14" y="62" width="300" height="245" rx="10"/>
+  <text class="zone" x="28" y="88">POWER</text>
+  <polyline class="w" points="80,110 80,167.0"/>
+  <polyline class="w" points="80,207.0 80,268"/>
+  <polyline class="w" points="80,177.0 80,197.0"/>
+  <line class="w" x1="65.0" y1="167.0" x2="95.0" y2="167.0"/>
+  <line class="w" x1="72.0" y1="177.0" x2="88.0" y2="177.0" style="stroke-width:4"/>
+  <line class="w" x1="65.0" y1="197.0" x2="95.0" y2="197.0"/>
+  <line class="w" x1="72.0" y1="207.0" x2="88.0" y2="207.0" style="stroke-width:4"/>
+  <path class="w" d="M 68 268 H 92 M 73 273 H 87 M 77.5 278 H 82.5"/>
+  <text class="lab" x="104" y="186">2 × SR44</text>
+  <text class="lab" x="104" y="202">3 V</text>
+  <polyline class="w" points="80,110 128.0,110"/>
+  <polyline class="w" points="172.0,110 220,110"/>
+  <circle class="term" cx="128.0" cy="110" r="3"/><circle class="term" cx="172.0" cy="110" r="3"/>
+  <line class="w" x1="128.0" y1="110" x2="170.0" y2="94"/>
+  <text class="lab" x="150" y="138" text-anchor="middle">L-SW</text>
+  <text class="note" x="150" y="154" text-anchor="middle">wind lever out</text>
+  <polyline class="w" points="220,110 250,110 250,96"/>
+  <line class="w" x1="239" y1="96" x2="261" y2="96"/>
+  <text class="rail" x="250" y="89" text-anchor="middle">+V</text>
+  <polyline class="w" points="470,150 470,122"/>
+  <line class="w" x1="459" y1="122" x2="481" y2="122"/>
+  <text class="rail" x="470" y="115" text-anchor="middle">+V</text>
+  <text class="pin" x="470" y="165" text-anchor="middle">12</text>
+  <polyline class="w" points="380,720 380,752"/>
+  <path class="w" d="M 368 752 H 392 M 373 757 H 387 M 377.5 762 H 382.5"/>
+  <text class="pin" x="380" y="713" text-anchor="middle">7</text>
+  <polyline class="w" points="880,720 880,748"/>
+  <path class="w" d="M 868 748 H 892 M 873 753 H 887 M 877.5 758 H 882.5"/>
+  <text class="pin" x="880" y="713" text-anchor="middle">52</text>
+  </g>
+  <g class="stage" id="light">
+  <rect class="bg" x="14" y="318" width="340" height="200" rx="10"/>
+  <text class="zone" x="28" y="344">LIGHT</text>
+  <polyline class="w" points="150,380 360,380"/>
+  <polyline class="w" points="150,430 360,430"/>
+  <circle class="dot" cx="210" cy="380" r="3.5"/>
+  <circle class="dot" cx="210" cy="430" r="3.5"/>
+  <polyline class="w" points="150,380 150,397.0"/>
+  <polyline class="w" points="150,413.0 150,430"/>
+  <path class="w fillc" d="M 141 397.0 H 159 L 150 412.0 Z"/>
+  <line class="w" x1="141" y1="413.0" x2="159" y2="413.0"/>
+  <line class="w light" x1="118" y1="383.0" x2="135" y2="393.0" marker-end="url(#arrow)"/>
+  <line class="w light" x1="118" y1="395.0" x2="135" y2="405.0" marker-end="url(#arrow)"/>
+  <polyline class="w" points="210,380 210,397.0"/>
+  <polyline class="w" points="210,413.0 210,430"/>
+  <path class="w fillc" d="M 201 397.0 H 219 L 210 412.0 Z"/>
+  <line class="w" x1="201" y1="413.0" x2="219" y2="413.0"/>
+  <line class="w light" x1="178" y1="383.0" x2="195" y2="393.0" marker-end="url(#arrow)"/>
+  <line class="w light" x1="178" y1="395.0" x2="195" y2="405.0" marker-end="url(#arrow)"/>
+  <text class="lab" x="60" y="470">SPDs #258 ×2</text>
+  <text class="note" x="60" y="486">beside the eyepiece</text>
+  <circle class="dot" cx="300" cy="430" r="3.5"/>
+  <polyline class="w" points="300,430 300,438.0 307,441.5 293,448.5 307,455.5 293,462.5 307,469.5 293,476.5 300,480.0 300,488"/>
+  <line class="w" x1="289" y1="488" x2="311" y2="488"/>
+  <text class="rail" x="300" y="505" text-anchor="middle">+V</text>
+  <text class="lab" x="312" y="466">#120</text>
+  <text class="note" x="312" y="481">10 kΩ</text>
+  <text class="pin" x="366" y="384">1</text>
+  <text class="pin" x="366" y="434">2</text>
+  </g>
+  <g class="stage" id="fre">
+  <rect class="bg" x="14" y="520" width="340" height="92" rx="10"/>
+  <text class="zone" x="28" y="542">FRE</text>
+  <polyline class="w" points="360,556 250,556"/>
+  <polyline class="w" points="250,556 250,564.0 257,567.5 243,574.5 257,581.5 243,588.5 250,592.0 250,600"/>
+  <line class="w" x1="234.0" y1="594.0" x2="264.0" y2="564.0" marker-end="url(#arrow)"/>
+  <polyline class="w" points="250,600 360,600"/>
+  <text class="lab" x="222" y="568" text-anchor="end">FRE #630</text>
+  <text class="note" x="222" y="584" text-anchor="end">ISO · comp. · aperture</text>
+  <text class="note" x="222" y="599" text-anchor="end">0.9 kΩ per stop</text>
+  <text class="pin" x="366" y="560">FRE</text>
+  <text class="pin" x="366" y="604">FRE</text>
+  </g>
+  <g class="stage" id="computing">
+  <rect class="bg" x="596" y="482" width="158" height="172" rx="10"/>
+  <rect class="bg" x="400" y="730" width="150" height="110" rx="10"/>
+  <text class="zone" x="610" y="500">COMPUTING</text>
+  <polyline class="w" points="580,530 612,530"/>
+  <circle class="dot" cx="612" cy="530" r="3.5"/>
+  <polyline class="w" points="612,530 630.5,530 637.5,537 651.5,523 665.5,537 679.5,523 686.5,530 705,530"/>
+  <line class="w" x1="642.5" y1="546.0" x2="672.5" y2="516.0" marker-end="url(#arrow)"/>
+  <text class="lab" x="658" y="516" text-anchor="middle">RV7</text>
+  <polyline class="w" points="705,530 760,530"/>
+  <circle class="dot" cx="725" cy="530" r="3.5"/>
+  <polyline class="w" points="725,530 725,538.0 732,541.25 718,547.75 732,554.25 718,560.75 725,564.0 725,572"/>
+  <line class="w" x1="714" y1="572" x2="736" y2="572"/>
+  <text class="rail" x="725" y="589" text-anchor="middle">+V</text>
+  <text class="lab" x="737" y="556">R6</text>
+  <text class="pin" x="574" y="534" text-anchor="end">13</text>
+  <text class="pin" x="766" y="534">58</text>
+  <polyline class="w" points="612,530 612,538.0 619,542.0 605,550.0 619,558.0 605,566.0 612,570.0 612,578"/>
+  <line class="w" x1="596.0" y1="570.0" x2="626.0" y2="540.0" marker-end="url(#arrow)"/>
+  <text class="lab" x="634" y="579">RV9</text>
+  <circle class="w" cx="612" cy="597" r="19"/>
+  <line class="w" x1="601" y1="607" x2="622" y2="586" marker-end="url(#arrow)"/>
+  <polyline class="w" points="612,616 612,630 580,630"/>
+  <text class="lab" x="636" y="598">Meter</text>
+  <text class="note" x="636" y="613">black needle</text>
+  <text class="pin" x="574" y="634" text-anchor="end">11</text>
+  <polyline class="w" points="430,720 430,747.0"/>
+  <polyline class="w" points="430,755.0 430,782"/>
+  <line class="w plate" x1="418.0" y1="747.0" x2="442.0" y2="747.0"/>
+  <line class="w plate" x1="418.0" y1="755.0" x2="442.0" y2="755.0"/>
+  <path class="w" d="M 418 782 H 442 M 423 787 H 437 M 427.5 792 H 432.5"/>
+  <text class="note" x="430" y="812" text-anchor="middle">#115</text>
+  <text class="pin" x="430" y="713" text-anchor="middle">5</text>
+  <polyline class="w" points="495,720 495,760"/>
+  <rect class="blk" x="468" y="760" width="72" height="66" rx="4"/>
+  <text class="lab" x="504.0" y="782.0" text-anchor="middle">block A</text>
+  <text class="note" x="504.0" y="797.0" text-anchor="middle">RV4 RV5</text>
+  <text class="note" x="504.0" y="812.0" text-anchor="middle">RV13</text>
+  <text class="pin" x="495" y="713" text-anchor="middle">3,4,16</text>
+  </g>
+  <g class="stage" id="timing">
+  <rect class="bg" x="596" y="108" width="344" height="212" rx="10"/>
+  <text class="zone" x="610" y="134">TIMING</text>
+  <line class="w" x1="669" y1="126" x2="691" y2="126"/>
+  <text class="rail" x="680" y="119" text-anchor="middle">+V</text>
+  <polyline class="w" points="680,126 680,145.0"/>
+  <polyline class="w" points="680,181.0 680,200"/>
+  <circle class="term" cx="680" cy="145.0" r="3"/><circle class="term" cx="680" cy="181.0" r="3"/>
+  <line class="w" x1="680" y1="145.0" x2="664" y2="179.0"/>
+  <text class="lab" x="666" y="168" text-anchor="end">S-SW</text>
+  <polyline class="w" points="580,200 830,200"/>
+  <circle class="dot" cx="680" cy="200" r="3.5"/>
+  <circle class="dot" cx="750" cy="200" r="3.5"/>
+  <polyline class="w" points="580,290 830,290"/>
+  <circle class="dot" cx="750" cy="290" r="3.5"/>
+  <polyline class="w" points="750,200 750,241.0"/>
+  <polyline class="w" points="750,249.0 750,290"/>
+  <line class="w plate" x1="738.0" y1="241.0" x2="762.0" y2="241.0"/>
+  <line class="w plate" x1="738.0" y1="249.0" x2="762.0" y2="249.0"/>
+  <text class="lab" x="766" y="241">#114</text>
+  <text class="note" x="766" y="256">1 µF</text>
+  <polyline class="w" points="830,200 830,208.0 837,211.25 823,217.75 837,224.25 823,230.75 830,234.0 830,242"/>
+  <polyline class="w" points="830,242 830,251.0"/>
+  <polyline class="w" points="830,281.0 830,290"/>
+  <circle class="term" cx="830" cy="251.0" r="3"/><circle class="term" cx="830" cy="281.0" r="3"/>
+  <line class="w" x1="830" y1="251.0" x2="834" y2="284.0"/>
+  <text class="note" x="844" y="226">#118 100 Ω</text>
+  <text class="lab" x="844" y="268">Tr</text>
+  <text class="note" x="844" y="283">trigger switch</text>
+  <text class="pin" x="574" y="204" text-anchor="end">9</text>
+  <text class="pin" x="574" y="294" text-anchor="end">6</text>
+  </g>
+  <g class="stage" id="magnet">
+  <rect class="bg" x="950" y="108" width="240" height="254" rx="10"/>
+  <text class="zone" x="964" y="134">MAGNET</text>
+  <line class="w" x1="1029" y1="126" x2="1051" y2="126"/>
+  <text class="rail" x="1040" y="119" text-anchor="middle">+V</text>
+  <polyline class="w" points="1040,126 1040,140"/>
+  <path class="w" d="M 1040 140 V 150 A 7.75 7.75 0 0 1 1040 165.5 A 7.75 7.75 0 0 1 1040 181.0 A 7.75 7.75 0 0 1 1040 196.5 A 7.75 7.75 0 0 1 1040 212.0 V 222"/>
+  <polyline class="w" points="1040,222 1040,241.0"/>
+  <polyline class="w" points="1040,277.0 1040,296"/>
+  <circle class="term" cx="1040" cy="241.0" r="3"/><circle class="term" cx="1040" cy="277.0" r="3"/>
+  <line class="w" x1="1040" y1="241.0" x2="1044" y2="280.0"/>
+  <polyline class="w" points="1040,296 1040,345 580,345"/>
+  <text class="lab" x="1064" y="176">Magnet</text>
+  <text class="note" x="1064" y="192">holds the</text>
+  <text class="note" x="1064" y="207">2nd curtain</text>
+  <text class="lab" x="1064" y="256">M90/B switch</text>
+  <text class="note" x="1064" y="272">open at M90 and B</text>
+  <text class="note" x="1020" y="338" text-anchor="end">terminal 17</text>
+  <text class="pin" x="574" y="349" text-anchor="end">8</text>
+  </g>
+  <g class="stage" id="memory">
+  <rect class="bg" x="596" y="368" width="158" height="420" rx="10"/>
+  <text class="zone" x="610" y="394">MEMORY</text>
+  <line class="w" x1="639" y1="422" x2="661" y2="422"/>
+  <text class="rail" x="650" y="415" text-anchor="middle">+V</text>
+  <polyline class="w" points="650,422 650,437.0"/>
+  <polyline class="w" points="650,445.0 650,460"/>
+  <line class="w plate" x1="638.0" y1="437.0" x2="662.0" y2="437.0"/>
+  <line class="w plate" x1="638.0" y1="445.0" x2="662.0" y2="445.0"/>
+  <text class="lab" x="664" y="440">#113</text>
+  <text class="note" x="664" y="455">6.8 µF</text>
+  <polyline class="w" points="580,460 760,460"/>
+  <circle class="dot" cx="650" cy="460" r="3.5"/>
+  <polyline class="w" points="760,650 700,650"/>
+  <polyline class="w" points="700,650 700,664.0"/>
+  <polyline class="w" points="700,694.0 700,708"/>
+  <circle class="term" cx="700" cy="664.0" r="3"/><circle class="term" cx="700" cy="694.0" r="3"/>
+  <line class="w" x1="700" y1="664.0" x2="704" y2="697.0"/>
+  <polyline class="w" points="700,708 700,722.0"/>
+  <polyline class="w" points="700,752.0 700,766"/>
+  <circle class="term" cx="700" cy="722.0" r="3"/><circle class="term" cx="700" cy="752.0" r="3"/>
+  <line class="w" x1="700" y1="722.0" x2="704" y2="755.0"/>
+  <path class="w" d="M 688 766 H 712 M 693 771 H 707 M 697.5 776 H 702.5"/>
+  <text class="lab" x="684" y="672" text-anchor="end">M-SW</text>
+  <text class="note" x="684" y="687" text-anchor="end">mirror</text>
+  <text class="lab" x="684" y="730" text-anchor="end">ML-SW</text>
+  <text class="note" x="684" y="745" text-anchor="end">lock</text>
+  <text class="pin" x="574" y="464" text-anchor="end">10</text>
+  <text class="pin" x="766" y="464">59</text>
+  <text class="pin" x="766" y="654">56</text>
+  </g>
+  <g class="stage" id="selection">
+  <rect class="bg" x="546" y="786" width="650" height="186" rx="10"/>
+  <text class="zone" x="610" y="816">SPEED SELECTION</text>
+  <text class="pin" x="560" y="713" text-anchor="middle">15</text>
+  <polyline class="w" points="560,720 560,880 600,880"/>
+  <polyline class="w" points="600,880 608.0,880 614.25,887 626.75,873 639.25,887 651.75,873 658.0,880 666,880"/>
+  <line class="w" x1="617.0" y1="896.0" x2="647.0" y2="866.0" marker-end="url(#arrow)"/>
+  <text class="lab" x="633" y="908" text-anchor="middle">RV3</text>
+  <polyline class="w" points="666,880 690,880"/>
+  <circle class="dot" cx="690" cy="880" r="3.5"/>
+  <polyline class="w" points="690,880 748.0,880 755.0,887 769.0,873 783.0,887 797.0,873 811.0,887 825.0,873 839.0,887 853.0,873 867.0,887 881.0,873 895.0,887 909.0,873 923.0,887 937.0,873 951.0,887 965.0,873 972.0,880 1030,880"/>
+  <circle class="dot" cx="1030" cy="880" r="3.5"/>
+  <text class="note" x="700" y="908">M2 (8 s)</text>
+  <text class="note" x="1022" y="908" text-anchor="end">M1 (1/1000)</text>
+  <polyline class="w" points="1030,880 1047.0,880 1054.0,887 1068.0,873 1082.0,887 1096.0,873 1103.0,880 1120,880"/>
+  <line class="w" x1="1059.0" y1="896.0" x2="1089.0" y2="866.0" marker-end="url(#arrow)"/>
+  <text class="lab" x="1075" y="858" text-anchor="middle">R1 + RV1</text>
+  <polyline class="w" points="1120,880 1160,880 1160,850"/>
+  <line class="w" x1="1149" y1="850" x2="1171" y2="850"/>
+  <text class="rail" x="1160" y="843" text-anchor="middle">+V</text>
+  <polyline class="w" points="690,880 690,940 800,940"/>
+  <polyline class="w" points="800,940 822.0,940 829.0,947 843.0,933 857.0,947 871.0,933 878.0,940 900,940"/>
+  <line class="w" x1="834.0" y1="956.0" x2="864.0" y2="926.0" marker-end="url(#arrow)"/>
+  <polyline class="w" points="900,940 1030,940 1030,880"/>
+  <text class="lab" x="920" y="962">RV2 + R2</text>
+  <polyline class="w" points="820,720 820,866" marker-end="url(#arrow)"/>
+  <text class="pin" x="820" y="713" text-anchor="middle">61</text>
+  <text class="lab" x="812" y="800" text-anchor="end">S5</text>
+  <text class="note" x="812" y="815" text-anchor="end">wiper</text>
+  <polyline class="w" points="930,720 930,880"/>
+  <circle class="dot" cx="930" cy="880" r="3.5"/>
+  <text class="pin" x="930" y="713" text-anchor="middle">60</text>
+  <text class="lab" x="940" y="800">S tap</text>
+  <text class="note" x="940" y="815">≈ 1/125</text>
+  </g>
+  <g class="stage" id="check">
+  <rect class="bg" x="976" y="404" width="214" height="330" rx="10"/>
+  <text class="zone" x="990" y="430">BATTERY CHECK AND FLASH</text>
+  <polyline class="w" points="960,470 990,470"/>
+  <rect class="blk" x="990" y="448" width="140" height="46" rx="4"/>
+  <text class="lab" x="1060.0" y="467.5" text-anchor="middle">checker circuit</text>
+  <text class="note" x="1060.0" y="482.5" text-anchor="middle">#111, #112, #121–#123</text>
+  <polyline class="w" points="1130,470 1150,470 1150,486"/>
+  <path class="w fillc" d="M 1141 486 H 1159 L 1150 501 Z"/>
+  <line class="w" x1="1141" y1="502" x2="1159" y2="502"/>
+  <line class="w light" x1="1162" y1="492" x2="1176" y2="482" marker-end="url(#arrow)"/>
+  <polyline class="w" points="1150,502 1150,520"/>
+  <path class="w" d="M 1138 520 H 1162 M 1143 525 H 1157 M 1147.5 530 H 1152.5"/>
+  <text class="note" x="1132" y="540" text-anchor="end">LED #124</text>
+  <text class="pin" x="954" y="474" text-anchor="end">53</text>
+  <polyline class="w" points="960,580 1040,580"/>
+  <rect class="w shoe" x="1040" y="570" width="34" height="20" rx="2"/>
+  <text class="lab" x="1040" y="610">hot-shoe ready</text>
+  <text class="note" x="1040" y="625">contact #941</text>
+  <text class="pin" x="954" y="584" text-anchor="end">54</text>
+  <polyline class="w" points="960,670 990,670"/>
+  <rect class="blk" x="990" y="648" width="160" height="46" rx="4"/>
+  <text class="lab" x="1070.0" y="667.5" text-anchor="middle">2 Hz oscillator</text>
+  <text class="note" x="1070.0" y="682.5" text-anchor="middle">#116 1 µF, #117 330 kΩ</text>
+  <text class="pin" x="954" y="674" text-anchor="end">55</text>
+  </g>
+</svg>

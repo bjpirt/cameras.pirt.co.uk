@@ -1,0 +1,32 @@
+{
+  "source": "raw-images/disassembly/DSC00001.JPG",
+  "width": 1800,
+  "height": 1200,
+  "annotations": [
+    {
+      "type": "circle",
+      "x": 1194,
+      "y": 552,
+      "r": 170,
+      "n": 1,
+      "style": "warning",
+      "label": "Wind-lever leatherette. It's glued down: soften the glue with a drop of alcohol before peeling it."
+    },
+    {
+      "type": "arrow",
+      "from": [1600, 960],
+      "to": [1340, 660],
+      "n": 2,
+      "label": "Lift the leatherette from its edge to expose the slots in the screw underneath."
+    },
+    {
+      "type": "rect",
+      "x": 390,
+      "y": 110,
+      "w": 490,
+      "h": 460,
+      "n": 3,
+      "label": "Shutter speed dial. It comes off after the wind lever and multi-exposure knob."
+    }
+  ]
+}
