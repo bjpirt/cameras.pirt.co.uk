@@ -7,7 +7,6 @@
   --panel: #eef2f3;
   --border: #d3dbde;
   --accent: #a33b17;
-  --hero: #dce7eb;
   --measure: 46rem;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.6;
@@ -23,7 +22,6 @@
     --panel: #212a2e;
     --border: #38444a;
     --accent: #f39a75;
-    --hero: #26323a;
   }
 }
 
@@ -82,29 +80,18 @@ a:hover { text-decoration-thickness: 2px; }
 .prose .is-stub::after { content: " · planned"; font-size: 0.85em; display: inline-block; white-space: pre; }
 .sidebar .is-stub:not([aria-current]) { font-style: italic; }
 
-.hero { background: var(--hero); }
-.hero-inner, .home-sections {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.5rem 4rem;
-  max-width: 79rem;
-  margin: 0 auto;
-  padding: 3.5rem 1.5rem;
-}
-.hero-inner { align-items: center; }
-.hero h1 { font-size: clamp(2.1rem, 5vw, 3.25rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 1.25rem; text-wrap: balance; }
-.hero p { margin: 0 0 1rem; max-width: 34rem; }
-.hero h1 + p { font-size: 1.25rem; line-height: 1.45; }
-.hero figure { margin: 0; }
-.hero svg { display: block; width: 100%; height: auto; }
-.hero-labels { fill: var(--text); }
-.hero figcaption { font-size: 0.92rem; }
+.home { max-width: 79rem; margin: 0 auto; padding: 3rem 1.5rem; }
+/* The site title in the header is the visible heading; this one is for screen readers. */
+.home-intro h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.home-intro p { max-width: 42rem; margin: 0 0 3rem; font-size: 1.25rem; line-height: 1.5; }
+.home-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 4rem; }
 .home-sections section:only-child { grid-column: 1 / -1; }
 .home-sections h2 { margin: 0 0 0.5rem; font-size: 1.5rem; }
 .home-sections h2 a { color: inherit; text-decoration: none; }
 .home-sections h2 a:hover { color: var(--accent); }
 @media (max-width: 50rem) {
-  .hero-inner, .home-sections { grid-template-columns: minmax(0, 1fr); padding: 2rem 1.5rem; }
+  .home { padding: 2rem 1.5rem; }
+  .home-sections { grid-template-columns: minmax(0, 1fr); }
 }
 
 .collection-list { list-style: none; margin: 1rem 0; padding: 0; }
@@ -158,7 +145,7 @@ a:hover { text-decoration-thickness: 2px; }
 .print-cover h1 { font-size: 2.4rem; }
 
 @media print {
-  :root { --text: #000; --bg: #fff; --panel: #f2f2f2; --border: #bbb; --accent: #000; --hero: #fff; font-size: 11pt; }
+  :root { --text: #000; --bg: #fff; --panel: #f2f2f2; --border: #bbb; --accent: #000; font-size: 11pt; }
   .site-header, .site-footer, .sidebar, .toc, .breadcrumbs, .guide-nav, .skip-link, .no-print { display: none !important; }
   .layout { display: block; padding: 0; }
   .content { max-width: none; }
