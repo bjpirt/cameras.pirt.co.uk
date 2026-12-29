@@ -2,32 +2,7 @@
 layout: layouts/base.njk
 ---
 <main id="main" class="home">
-  <div class="hero">
-    <div class="hero-inner">
-      <div class="hero-text">{{ content | safe }}</div>
-      <figure>
-        <svg viewBox="0 0 480 350" role="img" aria-label="Front view of a focal-plane shutter part-way through an exposure: a narrow slit between two curtains crosses the film.">
-          <defs>
-            <linearGradient id="film" x2="1"><stop stop-color="#f6e3b4"/><stop offset="1" stop-color="#fff7e0"/></linearGradient>
-            <linearGradient id="cloth" x2="0" y2="1"><stop stop-color="#3f4d54"/><stop offset="1" stop-color="#2b363c"/></linearGradient>
-          </defs>
-          <rect width="480" height="294" rx="10" fill="#87979e"/>
-          <rect x="2" y="2" width="476" height="290" rx="8" fill="#64757c"/>
-          <rect x="48" y="19" width="384" height="256" fill="#1d2529"/>
-          <rect x="230" y="19" width="62" height="256" fill="url(#film)"/>
-          <rect x="48" y="19" width="182" height="256" fill="url(#cloth)"/>
-          <rect x="292" y="19" width="140" height="256" fill="url(#cloth)"/>
-          <rect x="220" y="19" width="10" height="256" fill="#c4502a"/>
-          <rect x="292" y="19" width="10" height="256" fill="#c4502a"/>
-          <g fill="#aebcc2"><circle cx="24" cy="24" r="8"/><circle cx="456" cy="24" r="8"/><circle cx="24" cy="270" r="8"/><circle cx="456" cy="270" r="8"/></g>
-          <path d="M19 27l10-6M451 21l10 6M20 265l8 10M456 264v12" stroke="#3f4d54" stroke-width="2.5"/>
-          <g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M100 147h60m-9-8 9 8-9 8M336 147h60m-9-8 9 8-9 8"/></g>
-          <g class="hero-labels" font-size="18" text-anchor="middle"><text x="134" y="326">Second curtain</text><text x="261" y="326">Slit</text><text x="368" y="326">First curtain</text></g>
-        </svg>
-        <figcaption>At fast speeds, the film only ever sees a moving slit. <a href="/articles/camera-shutters/">How shutters work</a></figcaption>
-      </figure>
-    </div>
-  </div>
+  <div class="home-intro">{{ content | safe }}</div>
   {% macro entries(items) %}
   <ul class="collection-list">
     {% for item in items %}
