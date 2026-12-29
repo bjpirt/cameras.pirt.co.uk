@@ -15,6 +15,8 @@ npm start       # local server with live reload at http://localhost:8080
 
 Pages get clean URLs (`content/articles/adjusting-shutter-speeds.md` → `/articles/adjusting-shutter-speeds/`). Relative `.md` and image links in the sources are rewritten to match at build time, and any link to a missing file is reported at the end of the build. Images and PDFs beside the pages are copied through unchanged. `CLAUDE.md` and `AGENTS.md` files inside `content/` are not published. Pages with `published: false` in their front matter are left out of the build, its navigation and the print pages; the build lists any published page that links to one.
 
+Pushing to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`). Links are root-relative, so the site must be served from the root of its own domain, not from `bjpirt.github.io/cameras.pirt.co.uk/`.
+
 Each deep-dive guide also gets a single printable page at `/in-depth-guides/<camera>/guide/print/`, with every chapter and appendix in order, for printing to PDF.
 
 Interactive SVGs can be embedded using a Markdown image with an `interactive:` title naming a static SVG for printing:
