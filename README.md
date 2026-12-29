@@ -17,7 +17,7 @@ Pages get clean URLs (`content/articles/adjusting-shutter-speeds.md` → `/artic
 
 Pushing to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`). Links are root-relative, so the site must be served from the root of its own domain, not from `bjpirt.github.io/cameras.pirt.co.uk/`.
 
-Each deep-dive guide also gets a single printable page at `/in-depth-guides/<camera>/guide/print/`, with every chapter and appendix in order, for printing to PDF.
+Each deep-dive guide also gets a single printable page at `/in-depth-guides/<camera>/print/`, with every chapter and appendix in order, for printing to PDF.
 
 Interactive SVGs can be embedded using a Markdown image with an `interactive:` title naming a static SVG for printing:
 

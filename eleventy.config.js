@@ -212,7 +212,7 @@ function guideSortKey(item, guideDir) {
 
 function guideDirOf(item) {
   const src = sourcePath(item.inputPath);
-  const match = src.match(/^(in-depth-guides\/[^/]+\/guide)\//);
+  const match = src.match(/^(in-depth-guides\/[^/]+)\//);
   return match ? match[1] : null;
 }
 
@@ -253,7 +253,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection("cameraGuides", (api) =>
     api
       .getAll()
-      .filter((item) => /\/in-depth-guides\/[^/]+\/guide\/index\.md$/.test(item.inputPath))
+      .filter((item) => /\/in-depth-guides\/[^/]+\/index\.md$/.test(item.inputPath))
       .sort((a, b) => a.url.localeCompare(b.url)),
   );
 

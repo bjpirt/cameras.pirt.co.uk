@@ -32,7 +32,7 @@ Apart from the shutter timing and the meter, the FE is a mechanical camera, and 
 - A brake on the second curtain stops it at the end of its run. If the brake spring is too tight, the curtain can fail to return.
 - Each curtain's spring tension can be adjusted, which sets its travel time. There's no published figure for curtain travel time, so compare against a known-good body.
 - Dirty magnet pole faces are a common cause of erratic electronic speeds. Clean the metal faces only.
-- For how vertical metal-bladed shutters work in general, see [Camera shutters](../../../../articles/camera-shutters.md). For setting curtain speeds, see [Adjusting shutter speeds](../../../../articles/adjusting-shutter-speeds.md).
+- For how vertical metal-bladed shutters work in general, see [Camera shutters](../../../articles/camera-shutters.md). For setting curtain speeds, see [Adjusting shutter speeds](../../../articles/adjusting-shutter-speeds.md).
 
 <!-- Image: diagram of the shutter unit, showing the two curtains, the charge lever, the magnet and armature, the trigger switch and the second-curtain brake. -->
 <!-- TODO: Photo: the shutter unit out of the body, with the magnet and trigger switch marked. -->

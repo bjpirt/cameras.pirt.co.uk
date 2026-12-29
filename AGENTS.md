@@ -25,7 +25,7 @@ It is built into a static site with [Eleventy](https://www.11ty.dev/) (`npm run 
 | How it works | `content/how-it-works/` | Theory: operating sequences, shutters, light measurement, exposure automation, power, optics, mechanisms |
 | Techniques | `content/techniques/` | Disassembly, cleaning, lubrication, optical alignment, materials and fabrication, restoration |
 | Electronics | `content/electronics/` | Reading schematics, meter and timing circuits, soldering and flex, component substitution, replacement electronics |
-| In-depth Guides | `content/in-depth-guides/<camera>/` | One flat folder per camera, named `brand-model` (e.g. `nikon-fe`), with a camera page (`index.md`) and the deep-dive guide under `guide/` |
+| In-depth Guides | `content/in-depth-guides/<camera>/` | One flat folder per camera, named `brand-model` (e.g. `nikon-fe`), with a camera page (`index.md`) and the deep-dive guide's chapters beside it |
 | Workshop | `content/workshop/` | Tools and bench, shutter testing, meter calibration, collimators, building a tester |
 | Projects | `content/projects/<project>/` | 3D-printed cameras, software, test equipment and other builds. One folder per project, kept apart from the reference |
 | Repair logs | `content/repair-logs/` | Records of real repairs, one page per repair, named `brand-model-short-description` |
@@ -69,7 +69,7 @@ Every camera guide uses the same chapters, so a reader who knows one guide can f
 
 Ground rules:
 
-- **Format.** Each chapter is one page (`guide/NN-slug.md`). The whole guide must also read well printed in order, as one PDF for the bench.
+- **Format.** Each chapter is one page (`NN-slug.md`, or a numbered folder with an `index.md` when a chapter has several pages). The whole guide must also read well printed in order, as one PDF for the bench.
 - **Theory once, up front.** All camera-specific theory lives in chapter 2; later chapters link back to it.
 - **Camera-specific only.** General principles and techniques live in How it works, Techniques, Electronics and Workshop. Link to them; don't repeat them. The core general pages should exist before a deep dive is published.
 - **Specs and measurements together.** Factory targets and tolerances beside Ben's readings from serviced bodies, labelled.
