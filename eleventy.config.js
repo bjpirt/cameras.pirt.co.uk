@@ -57,6 +57,17 @@ function resolveHref(href, inputPath) {
   return encodeURI(url) + suffix;
 }
 
+// A page that still holds the placeholder line is a stub; links to it are marked.
+function isStub(inputPath) {
+  return fs.existsSync(inputPath) && /^_To be written\._\s*$/m.test(fs.readFileSync(inputPath, "utf8"));
+}
+
+function linksToStub(href, inputPath) {
+  if (!href || isExternal(href)) return false;
+  const target = decodeURI(href.replace(/[?#].*$/, ""));
+  return target.endsWith(".md") && isStub(path.join(path.dirname(inputPath), target));
+}
+
 function rewriteLinksPlugin(md) {
   md.core.ruler.push("rewrite_relative_links", (state) => {
     const inputPath = state.env?.page?.inputPath;
@@ -64,6 +75,7 @@ function rewriteLinksPlugin(md) {
     const walk = (tokens) => {
       for (const token of tokens) {
         if (token.type === "link_open") {
+          if (linksToStub(token.attrGet("href"), inputPath)) token.attrJoin("class", "is-stub");
           token.attrSet("href", resolveHref(token.attrGet("href"), inputPath));
         } else if (token.type === "image") {
           token.attrSet("src", resolveHref(token.attrGet("src"), inputPath));
@@ -245,6 +257,14 @@ export default function (eleventyConfig) {
       .sort((a, b) => a.url.localeCompare(b.url)),
   );
 
+  // Camera hub pages, listed on the home page.
+  eleventyConfig.addCollection("cameraPages", (api) =>
+    api
+      .getAll()
+      .filter((item) => item.data.type === "camera")
+      .sort((a, b) => a.data.title.localeCompare(b.data.title)),
+  );
+
   // All pages of the guide that `url` belongs to, in reading order.
   eleventyConfig.addFilter("guidePages", (collection, url) => {
     const page = collection.find((item) => item.url === url);
@@ -270,6 +290,7 @@ export default function (eleventyConfig) {
       if (!item.url || !item.url.startsWith(sectionUrl)) continue;
       const node = nodeFor(item.url);
       node.title = item.data.nav_title || item.data.title;
+      node.stub = isStub(item.inputPath);
       node.sortKey = sourcePath(item.inputPath).replace(/(^|\/)index\.md$/, "$1");
     }
     for (const node of nodes.values()) {
@@ -294,6 +315,14 @@ export default function (eleventyConfig) {
     crumbs.unshift({ url: "/", title: "Home" });
     return url === "/" ? [] : crumbs;
   });
+
+  // Second-level headings of a rendered page, for its contents list.
+  eleventyConfig.addFilter("headings", (html) =>
+    [...String(html).matchAll(/<h2 id="([^"]+)"[^>]*>(.*?)<\/h2>/gs)].map(([, id, inner]) => ({
+      id,
+      title: inner.replace(/<[^>]+>/g, "").trim(),
+    })),
+  );
 
   eleventyConfig.addFilter("pageByUrl", (collection, url) => collection.find((item) => item.url === url));
 

@@ -2,11 +2,14 @@
 title: "Nikon FE"
 type: camera 
 published: true
+description: "The history, electronics, mechanics, disassembly and repair of the Nikon FE. The outline is in place and the chapters are being written."
 ---
 
 # Nikon FE
 
 <!-- TODO: Photo: the FE from the front at three-quarters, chrome body with a 50 mm lens, on a neutral background. -->
+
+This guide is in progress. The outline below shows what it will cover.
 
 * [Background](guide/01-background.md)
 * [The different versions and their differences](guide/02-versions-and-differences.md)

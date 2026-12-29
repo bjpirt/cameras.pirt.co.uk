@@ -3,7 +3,7 @@
   {% for child in node.children %}
     <li>
       {% if child.title %}
-      <a href="{{ child.url }}"{% if child.url == currentUrl %} aria-current="page"{% endif %}>{{ child.title }}</a>
+      <a href="{{ child.url }}"{% if child.stub %} class="is-stub"{% endif %}{% if child.url == currentUrl %} aria-current="page"{% endif %}>{{ child.title }}</a>
       {% else %}
       <span class="nav-folder">{{ child.label }}</span>
       {% endif %}

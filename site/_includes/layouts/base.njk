@@ -6,6 +6,7 @@
   <title>{% if page.url != "/" %}{{ title }} · {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ description or site.description }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">
   <script src="/assets/photo-viewer.js" defer></script>
 </head>
@@ -22,7 +23,7 @@
   </header>
   {{ content | safe }}
   <footer class="site-footer">
-    <p>&copy; {{ site.author }}.</p>
+    <p>&copy; {{ site.author }}</p>
   </footer>
 </body>
 </html>
