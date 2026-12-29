@@ -31,13 +31,11 @@ The build generates a responsive, script-enabled sandboxed iframe and substitute
 cameras.pirt.co.uk/
 ├── content/                 Site pages; folders mirror the URLs
 │   ├── index.md             Home
-│   ├── articles/            General how-to articles
-│   └── in-depth-guides/     One folder per camera: camera page and deep-dive guide
-│       ├── nikon-fe/        Nikon FE (the first full guide)
+│   └── articles/            General how-to articles
 ├── research/                Unpublished research for each guide
 ├── site/                    Eleventy layouts (_includes), site data (_data) and assets (CSS)
 ├── eleventy.config.js       Build configuration
 └── AGENTS.md                Brief for writing agents
 ```
 
-Start with `AGENTS.md`. For the Nikon FE guide, also read `research/nikon-fe/CLAUDE.md`.
+Start with `AGENTS.md`.
