@@ -4,8 +4,9 @@ layout: layouts/base.njk
 {% from "partials/nav-tree.njk" import navTree %}
 {% set sectionUrl = page.url | topSection %}
 {% set tree = collections.pages | sectionTree(sectionUrl) if sectionUrl != "/" else null %}
+{% set toc = content | headings %}
 {% set guidePages = collections.pages | guidePages(page.url) %}
-<div class="layout{% if not tree %} layout--wide{% endif %}">
+<div class="layout{% if not tree %} layout--wide{% endif %}{% if toc.length > 2 %} layout--toc{% endif %}">
   {% if tree %}
   <nav class="sidebar" aria-label="{{ tree.title }}">
     <a class="sidebar-title" href="{{ tree.url }}"{% if page.url == tree.url %} aria-current="page"{% endif %}>{{ tree.title }}</a>
@@ -16,7 +17,7 @@ layout: layouts/base.njk
     {% set crumbs = collections.pages | breadcrumbs(page.url) %}
     {% if crumbs.length %}
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      {% for crumb in crumbs %}<a href="{{ crumb.url }}">{{ crumb.title }}</a> › {% endfor %}
+      {% for crumb in crumbs %}<a href="{{ crumb.url }}">{{ crumb.title }}</a>{% if not loop.last %} › {% endif %}{% endfor %}
     </nav>
     {% endif %}
 
@@ -27,7 +28,7 @@ layout: layouts/base.njk
       {% if lists %}
       <ul class="collection-list">
         {% for item in collections.pages | inCollection(lists) %}
-        <li><a href="{{ item.url }}">{{ item.data.title }}</a></li>
+        <li><a href="{{ item.url }}">{{ item.data.title }}</a>{% if item.data.description %}<p>{{ item.data.description }}</p>{% endif %}</li>
         {% endfor %}
       </ul>
       {% endif %}
@@ -48,4 +49,12 @@ layout: layouts/base.njk
     </nav>
     {% endif %}
   </main>
+  {% if toc.length > 2 %}
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul>
+      {% for heading in toc %}<li><a href="#{{ heading.id }}">{{ heading.title | safe }}</a></li>{% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
 </div>

@@ -1,14 +1,12 @@
 ---
-title: "Film camera repair"
+title: "Film cameras, and how they work"
 type: section
 published: true
+layout: layouts/home.njk
 ---
 
-# Film camera repair
+# Film cameras, and how they work
 
-<!-- Plan: what the site is and who it is for; why it explains *why* a camera behaves as it does, not just which screws to undo. -->
+Repair guides that explain why a camera behaves as it does, not just which screws to undo.
 
-Start with the sections below.
-
-- [Articles](articles/index.md)
-- [In-depth Guides](in-depth-guides/index.md)
+I'm Ben Pirt. This is where I write up what I learn from taking film cameras apart. Projects of my own, including 3D-printed cameras and software, will follow.

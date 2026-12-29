@@ -2,7 +2,7 @@
   "name": "cameras.pirt.co.uk",
   "private": true,
   "type": "module",
-  "description": "Film camera repair reference site, built with Eleventy",
+  "description": "Film camera repair reference and projects site, built with Eleventy",
   "engines": {
     "node": ">=26"
   },

@@ -2,10 +2,12 @@
 title: "Nikon FE"
 type: camera 
 published: true
+description: "The history, electronics, mechanics, disassembly and repair of the Nikon FE. The outline is in place and the chapters are being written."
 ---
 
 # Nikon FE
 
+This guide is in progress. The outline below shows what it will cover.
 
 * [History](guide/01-history.md)
 * [The different versions and their differences](guide/02-versions-and-differences.md)

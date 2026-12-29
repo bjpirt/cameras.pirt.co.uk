@@ -1,6 +1,6 @@
 # cameras.pirt.co.uk
 
-Source for a film camera repair reference site: how cameras work, how to work on them, and definitive deep-dive guides to specific cameras. Written in Markdown in `content/` and built into a static site with [Eleventy](https://www.11ty.dev/).
+Source for a film camera site: how cameras work, how to repair them, deep-dive guides to specific cameras, and projects such as 3D-printed cameras and software. Written in Markdown in `content/` and built into a static site with [Eleventy](https://www.11ty.dev/).
 
 ## Building the site
 

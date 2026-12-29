@@ -1,6 +1,7 @@
 ---
 title: "How to adjust a camera's shutter speeds"
 published: true
+description: "How to set curtain travel times and bring a mechanical focal-plane shutter back within tolerance."
 collection: article
 ---
 
@@ -26,7 +27,7 @@ There is very little point adjusting the shutter of a camera that has not been c
 
 ### You have a three-point shutter tester
 
-It is essential to use a shutter tester with at least two points, and ideally three. This is beccause the first step in adjusting the curtain is to ensure that the travel time is accurate. It's impossible to do this without measuring how long it takes to move from side to side. Shutter testers are available in varying qualities, but for speeds up to 1/1000s most are sufficient.
+It is essential to use a shutter tester with at least two points, and ideally three. This is because the first step in adjusting the curtain is to ensure that the travel time is accurate. It's impossible to do this without measuring how long it takes to move from side to side. Shutter testers are available in varying qualities, but for speeds up to 1/1000s most are sufficient.
 
 I use the [Reveni Labs camera tester](https://www.reveni-labs.com/reveni-labs-camera-tester) and it works well. I have also designed a [shutter tester](https://github.com/bjpirt/shutter-tester) you can build yourself for under $20 and which is accurate up to 1/1000s.
 
