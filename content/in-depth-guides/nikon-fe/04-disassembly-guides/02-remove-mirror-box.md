@@ -19,13 +19,10 @@ On the FE, the mirror box isn't a separate unit. It's built onto the front plate
 ## Tools
 
 - Flat-blade and cross-head JIS screwdrivers
-- A temperature-controlled soldering iron with a fine tip, and desoldering braid
+- A soldering iron with a fine tip
 - Fine tweezers
 - Isopropyl alcohol and a cocktail stick to lift the leatherette
 - A parts tray with compartments
-- A phone or camera to photograph each stage
-
-> **Warning:** the FRE ring, its brushes and the shutter speed control are all calibrated parts. Handle them by their edges and don't touch the resistive tracks or the brushes.
 
 ## Removing the parts
 
@@ -38,8 +35,6 @@ The shutter speed control assembly carries the speed dial's resistor and the met
 3. Set the speed dial to B.
 4. Undo the two screws holding the assembly that are furthest away from the prism.
 5. Loosen the screw nearest the prism. The assembly should now be loose but not fall off.
-
-> **Fragile flex:** the assembly includes a thin film and the meter needle. If you do remove it, lift it slowly and don't let either catch on the body.
 
 <!-- TODO: Photo: shutter speed control assembly in place, with its five dial wires, the meter wires and the three screws marked. -->
 <!-- TODO: Photo: shutter speed control assembly tilted out at the angle that clears the body. -->
