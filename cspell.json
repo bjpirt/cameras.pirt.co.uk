@@ -1,0 +1,45 @@
+{
+  "version": "0.2",
+  "language": "en-GB",
+  "files": [
+    "content/**/*.md",
+    "README.md",
+    "AGENTS.md"
+  ],
+  "dictionaryDefinitions": [
+    {
+      "name": "site",
+      "path": "./tools/checks/words.txt",
+      "addWords": true
+    }
+  ],
+  "dictionaries": [
+    "site"
+  ],
+  "ignoreRegExpList": [
+    "/\\]\\([^)]*\\)/g",
+    "/`[^`]*`/g",
+    "/<!--[\\s\\S]*?-->/g"
+  ],
+  "flagWords": [
+    "color->colour",
+    "colors->colours",
+    "colored->coloured",
+    "center->centre",
+    "centers->centres",
+    "centered->centred",
+    "gray->grey",
+    "fiber->fibre",
+    "aluminum->aluminium",
+    "mold->mould",
+    "catalog->catalogue",
+    "analyze->analyse",
+    "millimeter->millimetre",
+    "millimeters->millimetres",
+    "labeled->labelled",
+    "traveling->travelling",
+    "favorite->favourite",
+    "behavior->behaviour",
+    "defense->defence"
+  ]
+}

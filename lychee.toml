@@ -1,0 +1,10 @@
+# External link check; internal links are covered by tools/checks/site.mjs.
+scheme = ["https", "http"]
+max_concurrency = 8
+timeout = 20
+max_retries = 3
+retry_wait_time = 5
+# Sites that refuse or rate-limit automated checks aren't broken links.
+accept = ["200..=299", "403", "429"]
+# This site's own addresses: a new page isn't live until its pull request is merged.
+exclude = ["^https://cameras\\.pirt\\.co\\.uk"]

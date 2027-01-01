@@ -1,0 +1,11 @@
+# Names and terms the spelling check should accept, one per line.
+Bronica
+Copal
+Lartigue
+Nikkormat
+pirt
+repaircameras
+Reveni
+Spotmatic
+travelator
+WCAG
