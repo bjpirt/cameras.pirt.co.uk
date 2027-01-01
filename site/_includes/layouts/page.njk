@@ -24,6 +24,13 @@ layout: layouts/base.njk
   </nav>
   {% endif %}
   <main id="main" class="content">
+    {% set crumbs = collections.pages | breadcrumbs(page.url) %}
+    {% if crumbs.length %}
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      {% for crumb in crumbs %}<a href="{{ crumb.url }}">{{ crumb.title }}</a>{% if not loop.last %} › {% endif %}{% endfor %}
+    </nav>
+    {% endif %}
+
     {% if tree %}
     <details class="chapters">
       <summary>{{ tree.title }}: all pages</summary>

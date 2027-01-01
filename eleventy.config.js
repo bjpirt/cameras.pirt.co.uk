@@ -206,6 +206,19 @@ export default function (eleventyConfig) {
     return nodes.get(sectionUrl) || null;
   });
 
+  // The pages above this one, from the home page down.
+  eleventyConfig.addFilter("breadcrumbs", (collection, url) => {
+    const titles = new Map(collection.map((item) => [item.url, item.data.nav_title || item.data.title]));
+    const crumbs = [];
+    let current = url.replace(/[^/]+\/$/, "");
+    while (current && current !== "/") {
+      if (titles.has(current)) crumbs.unshift({ url: current, title: titles.get(current) });
+      current = current.replace(/[^/]+\/$/, "");
+    }
+    crumbs.unshift({ url: "/", title: "Home" });
+    return url === "/" ? [] : crumbs;
+  });
+
   // Second-level headings of a rendered page, for its contents list.
   eleventyConfig.addFilter("headings", (html) =>
     [...String(html).matchAll(/<h2 id="([^"]+)"[^>]*>(.*?)<\/h2>/gs)].map(([, id, inner]) => ({
