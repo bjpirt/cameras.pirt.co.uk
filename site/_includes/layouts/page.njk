@@ -5,13 +5,22 @@ layout: layouts/base.njk
 {% from "partials/cards.njk" import cards %}
 {% set sidebarUrl = collections.pages | sidebarRoot(page.url) %}
 {% set tree = collections.pages | sectionTree(sidebarUrl) if sidebarUrl else null %}
-{% set toc = content | headings if type != "camera" else [] %}
+{# Projects are short enough not to need a contents list, and guide pages have the chapters there instead. #}
+{% set toc = content | headings if type != "camera" and type != "project" and not tree else [] %}
 {% set guidePages = collections.pages | guidePages(page.url) %}
 <div class="page-width layout{% if tree %} layout--sidebar{% endif %}{% if toc.length > 2 %} layout--toc{% endif %}{% if lists or type == "camera" %} layout--wide{% endif %}">
   {% if tree %}
   <nav class="sidebar" aria-label="{{ tree.title }}">
     <a class="sidebar-title" href="{{ tree.url }}"{% if page.url == tree.url %} aria-current="page"{% endif %}>{{ tree.title }}</a>
     {{ navTree(tree, page.url) }}
+  </nav>
+  {% endif %}
+  {% if toc.length > 2 %}
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul>
+      {% for heading in toc %}<li><a href="#{{ heading.id }}">{{ heading.title | safe }}</a></li>{% endfor %}
+    </ul>
   </nav>
   {% endif %}
   <main id="main" class="content">
@@ -78,12 +87,4 @@ layout: layouts/base.njk
     </nav>
     {% endif %}
   </main>
-  {% if toc.length > 2 %}
-  <nav class="toc" aria-label="On this page">
-    <p>On this page</p>
-    <ul>
-      {% for heading in toc %}<li><a href="#{{ heading.id }}">{{ heading.title | safe }}</a></li>{% endfor %}
-    </ul>
-  </nav>
-  {% endif %}
 </div>

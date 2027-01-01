@@ -55,17 +55,11 @@ a:hover { text-decoration-thickness: 2px; }
 .toc { display: none; }
 .sidebar { display: none; }
 @media (min-width: 62rem) {
-  .layout--sidebar { grid-template-columns: 14rem minmax(0, 1fr); }
-  .sidebar { display: block; }
+  .layout--sidebar, .layout--toc { grid-template-columns: 14rem minmax(0, 1fr); }
+  .sidebar, .toc { display: block; font-size: 0.95rem; }
   .chapters { display: none; }
   .sidebar, .toc { position: sticky; top: 1.5rem; align-self: start; max-height: calc(100vh - 3rem); overflow-y: auto; }
 }
-@media (min-width: 75rem) {
-  .layout--toc { grid-template-columns: minmax(0, 1fr) 13rem; }
-  .layout--sidebar.layout--toc { grid-template-columns: 14rem minmax(0, 1fr); }
-  .layout--toc:not(.layout--sidebar) .toc { display: block; font-size: 0.88rem; }
-}
-
 /* On small screens a guide's pages are behind a button at the top. */
 .chapters { margin-bottom: 1.75rem; border: 1px solid var(--border); border-radius: 4px; padding: 0 1rem; }
 .chapters summary { min-height: 2.75rem; line-height: 2.75rem; font-weight: 600; cursor: pointer; }
@@ -140,7 +134,7 @@ a:hover { text-decoration-thickness: 2px; }
   .maker { grid-template-columns: minmax(0, 1fr); }
 }
 
-.sidebar, .chapters { font-size: 0.95rem; }
+.chapters { font-size: 0.95rem; }
 .sidebar-title { display: block; font-weight: 700; margin-bottom: 0.5rem; color: var(--text); text-decoration: none; }
 :is(.sidebar, .chapters) ul { list-style: none; margin: 0; padding-left: 0.9rem; }
 :is(.sidebar, .chapters nav) > ul { padding-left: 0; }
