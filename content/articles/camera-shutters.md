@@ -3,6 +3,7 @@ title: "Camera shutters: the different types and how they work"
 published: true
 description: "How leaf, cloth-curtain and metal-blade shutters work, what limits their speed, and what wears."
 collection: article
+image: images/film-gate.jpg
 ---
 
 # Camera shutters: the different types and how they work

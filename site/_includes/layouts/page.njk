@@ -2,15 +2,24 @@
 layout: layouts/base.njk
 ---
 {% from "partials/nav-tree.njk" import navTree %}
-{% set sectionUrl = page.url | topSection %}
-{% set tree = collections.pages | sectionTree(sectionUrl) if sectionUrl != "/" else null %}
-{% set toc = content | headings %}
+{% from "partials/cards.njk" import cards %}
+{% set sidebarUrl = collections.pages | sidebarRoot(page.url) %}
+{% set tree = collections.pages | sectionTree(sidebarUrl) if sidebarUrl else null %}
+{# Projects are short enough not to need a contents list, and guide pages have the chapters there instead. #}
+{% set toc = content | headings if type != "camera" and type != "project" and not tree else [] %}
 {% set guidePages = collections.pages | guidePages(page.url) %}
-<div class="layout{% if not tree %} layout--wide{% endif %}{% if toc.length > 2 %} layout--toc{% endif %}">
+<div class="page-width layout{% if tree %} layout--sidebar{% endif %}{% if toc.length > 2 %} layout--toc{% endif %}{% if lists or type == "camera" %} layout--wide{% endif %}">
   {% if tree %}
   <nav class="sidebar" aria-label="{{ tree.title }}">
     <a class="sidebar-title" href="{{ tree.url }}"{% if page.url == tree.url %} aria-current="page"{% endif %}>{{ tree.title }}</a>
     {{ navTree(tree, page.url) }}
+  </nav>
+  {% endif %}
+  {% if toc.length > 2 %}
+  <nav class="toc" aria-label="On this page">
+    <ul>
+      {% for heading in toc %}<li><a href="#{{ heading.id }}">{{ heading.title | safe }}</a></li>{% endfor %}
+    </ul>
   </nav>
   {% endif %}
   <main id="main" class="content">
@@ -21,20 +30,55 @@ layout: layouts/base.njk
     </nav>
     {% endif %}
 
+    {% if tree %}
+    <details class="chapters">
+      <summary>{{ tree.title }}: all pages</summary>
+      <nav aria-label="{{ tree.title }} pages">
+        <a class="sidebar-title" href="{{ tree.url }}">{{ tree.title }}</a>
+        {{ navTree(tree, page.url) }}
+      </nav>
+    </details>
+    {% endif %}
+
     {% include "partials/page-meta.njk" %}
 
+    {% if type == "camera" %}
+    <div class="camera-intro">
+      <article class="prose">{{ content | safe }}
+        {% if guidePages.length > 1 %}<p><a href="{{ page.url }}print/">Whole guide for printing</a></p>{% endif %}
+      </article>
+      <div>
+      {% if image %}<img class="camera-photo" src="{{ image | resolveLink(page.inputPath) }}" alt="{{ image_alt }}">{% endif %}
+      {% if facts %}
+      <dl class="facts">{% for fact in facts %}<div><dt>{{ fact.name }}</dt><dd>{{ fact.value }}</dd></div>{% endfor %}</dl>
+      {% endif %}
+      </div>
+    </div>
+    {% include "partials/guide-sections.njk" %}
+    {% else %}
     <article class="prose">
       {{ content | safe }}
-      {% if lists %}
-      <ul class="collection-list">
-        {% for item in collections.pages | inCollection(lists) %}
-        <li><a href="{{ item.url }}">{{ item.data.title }}</a>{% if item.data.description %}<p>{{ item.data.description }}</p>{% endif %}</li>
-        {% endfor %}
-      </ul>
-      {% endif %}
     </article>
+    {% endif %}
 
-    {% if guidePages.length %}
+    {% if lists == "camera" %}
+      {% set makers = collections.pages | inCollection("camera") | groupByMaker %}
+      {% if makers.length > 2 %}
+      <nav class="makers" aria-label="Makers">
+        {% for group in makers %}<a href="#{{ group.id }}">{{ group.maker }} <span>{{ group.cameras.length }}</span></a>{% endfor %}
+      </nav>
+      {% endif %}
+      {% for group in makers %}
+      <section class="maker" id="{{ group.id }}">
+        <h2>{{ group.maker }}</h2>
+        {{ cards(group.cameras, { kind: "cameras" }) }}
+      </section>
+      {% endfor %}
+    {% elif lists %}
+      {{ cards(collections.pages | inCollection(lists), { columns: true, level: "h2" }) }}
+    {% endif %}
+
+    {% if guidePages.length and type != "camera" %}
     {% set guideIndex = guidePages[0] %}
     <nav class="guide-nav" aria-label="Guide">
       {% for item in guidePages %}
@@ -49,12 +93,4 @@ layout: layouts/base.njk
     </nav>
     {% endif %}
   </main>
-  {% if toc.length > 2 %}
-  <nav class="toc" aria-label="On this page">
-    <p>On this page</p>
-    <ul>
-      {% for heading in toc %}<li><a href="#{{ heading.id }}">{{ heading.title | safe }}</a></li>{% endfor %}
-    </ul>
-  </nav>
-  {% endif %}
 </div>

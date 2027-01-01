@@ -1,29 +1,23 @@
 ---
 layout: layouts/base.njk
 ---
-<main id="main" class="home">
-  <div class="home-intro">{{ content | safe }}</div>
-  {% macro entries(items) %}
-  <ul class="collection-list">
-    {% for item in items %}
-    <li><a href="{{ item.url }}">{{ item.data.title }}</a>{% if item.data.description %}<p>{{ item.data.description }}</p>{% endif %}</li>
-    {% endfor %}
-  </ul>
-  {% endmacro %}
-  <div class="home-sections">
+{% from "partials/cards.njk" import cards %}
+<main id="main">
+  <div class="page-width home">
+    <div class="home-intro">{{ content | safe }}</div>
+    <div class="home-sections">
+    {% for section in site.sections %}
+    {% set items = collections.pages | inCollection(section.lists) %}
+    {% if items.length %}
     <section>
-      <h2><a href="/articles/">Articles</a></h2>
-      {{ entries(collections.pages | inCollection("article")) }}
-    </section>
-    {% if collections.cameraPages.length %}
-    <section>
-      <h2><a href="/in-depth-guides/">In-depth Guides</a></h2>
-      {{ entries(collections.cameraPages) }}
+      <div class="section-heading">
+        <h2><a href="{{ section.url }}">{{ section.title }}</a></h2>
+        {% if items.length > section.limit %}<a class="section-all" href="{{ section.url }}">All {{ items.length }} {{ section.title | lower }}</a>{% endif %}
+      </div>
+      {{ cards(items | pickFeatured(section.limit), {}) }}
     </section>
     {% endif %}
-    <section>
-      <h2><a href="/projects/">Projects</a></h2>
-      {{ entries(collections.pages | inCollection("project")) }}
-    </section>
+    {% endfor %}
+    </div>
   </div>
 </main>
