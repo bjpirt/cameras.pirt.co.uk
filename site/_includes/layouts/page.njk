@@ -17,7 +17,6 @@ layout: layouts/base.njk
   {% endif %}
   {% if toc.length > 2 %}
   <nav class="toc" aria-label="On this page">
-    <p>On this page</p>
     <ul>
       {% for heading in toc %}<li><a href="#{{ heading.id }}">{{ heading.title | safe }}</a></li>{% endfor %}
     </ul>
