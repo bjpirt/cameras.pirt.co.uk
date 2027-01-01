@@ -9,10 +9,20 @@
   "scripts": {
     "build": "eleventy",
     "start": "eleventy --serve",
-    "clean": "rm -rf _site"
+    "clean": "rm -rf _site",
+    "check": "npm run clean && npm run build && npm run check:site && npm run check:html && npm run check:spelling && npm run check:accessibility",
+    "check:site": "node tools/checks/site.mjs",
+    "check:html": "html-validate '_site/**/*.html'",
+    "check:spelling": "cspell --no-progress",
+    "check:accessibility": "node tools/checks/accessibility.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
-    "markdown-it-anchor": "^10.1.0"
+    "@axe-core/playwright": "^4.14.1",
+    "cspell": "^10.7.0",
+    "gray-matter": "^4.0.3",
+    "html-validate": "^11.30.0",
+    "markdown-it-anchor": "^10.1.0",
+    "playwright-core": "^1.66.1"
   }
 }

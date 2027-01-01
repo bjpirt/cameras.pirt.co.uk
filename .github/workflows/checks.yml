@@ -1,0 +1,62 @@
+name: Checks
+
+on:
+  pull_request:
+  # Links to other sites break over time, so check them weekly as well.
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Quality
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Build
+        id: build
+        run: npm run build
+      # Run every check even if one fails, so a pull request shows all its problems at once.
+      - name: Links, front matter and images
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm run check:site
+      - name: HTML
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm run check:html
+      - name: Spelling
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm run check:spelling
+      - name: Accessibility
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm run check:accessibility
+
+  # Kept apart from Quality because another site's outage can fail it.
+  external-links:
+    name: External links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: --no-progress --config lychee.toml --root-dir ${{ github.workspace }}/_site '_site/**/*.html'

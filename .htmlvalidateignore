@@ -1,0 +1,2 @@
+# Guide print pages join every chapter together, so their heading ids repeat.
+_site/**/print/

@@ -105,6 +105,10 @@ The guide chapters, variant rules and warning callouts apply to a project only w
 - Factory service manuals: link to existing archives; don't re-host scans or reuse their images. Paraphrase; redraw diagrams (SVG preferred).
 - Stub pages carry `<!-- Plan: ... -->` comments describing what each section should cover. Replace them as you write. A page containing the line `_To be written._` is a stub, and links to it are marked automatically; remove the line when the page has content.
 
+## Before you finish
+
+Run `npm run check` and fix what it reports. Add a word to `tools/checks/words.txt` only when it is a correct name or technical term. Don't loosen a check's settings to make a page pass; say what is wrong instead.
+
 ## Writing style
 
 - British English.

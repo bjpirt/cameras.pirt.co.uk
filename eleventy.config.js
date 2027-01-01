@@ -124,6 +124,8 @@ export default function (eleventyConfig) {
       level: [2, 3, 4],
     });
     md.use(rewriteLinksPlugin);
+    // Wide tables scroll sideways, so they need to be reachable by keyboard.
+    md.renderer.rules.table_open = () => '<table tabindex="0">\n';
   });
 
   // Agent briefs live beside the content but are not part of the site.

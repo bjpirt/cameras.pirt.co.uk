@@ -60,7 +60,7 @@ There are normally two adjustment points on the underside of the camera. These c
 * A notched disc held in place by a spring
 * A locking nut around an axle with a screw head
 
-All work with the same principle; tighen or loosen the wound spring controlling how quickly the shutter moves. More tension means faster travel.
+All work with the same principle; tighten or loosen the wound spring controlling how quickly the shutter moves. More tension means faster travel.
 
 ### Vertical blade shutters
 
@@ -118,13 +118,13 @@ In most cases adjusting the travel times accurately will be enough to bring the 
 
 ### Measure after
 
-Once you are confident that the speeds look resonable, take a full set of readings across all of the speeds and compare to the readings before.
+Once you are confident that the speeds look reasonable, take a full set of readings across all of the speeds and compare to the readings before.
 
 It's worth bearing in mind that even fresh out of the factory, the accuracy of cameras was only expected to be within half a stop of the expected speed. In my experience it is normally possible to get a camera within 1/4 stop across the slower speeds and 1/3 stop on the higher ones.
 
 ## Adjusting aperture-priority cameras
 
-This is a very different exercise. Ultimately, you should just adjust the travel times to match the recommended times, but the most important thing is that they are even with eachother (to prevent shutter capping) since the actual timing is controlled electronically.
+This is a very different exercise. Ultimately, you should just adjust the travel times to match the recommended times, but the most important thing is that they are even with each other (to prevent shutter capping) since the actual timing is controlled electronically.
 
 Most cameras then adjust the calibration of the light meter and the auto exposure using a series of variable resistors. You'll need to consult the repair manual to understand how to do this.
 
