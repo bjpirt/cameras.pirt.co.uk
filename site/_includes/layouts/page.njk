@@ -75,7 +75,7 @@ layout: layouts/base.njk
       </section>
       {% endfor %}
     {% elif lists %}
-      {{ cards(collections.pages | inCollection(lists), { level: "h2" }) }}
+      {{ cards(collections.pages | inCollection(lists), { columns: true, level: "h2" }) }}
     {% endif %}
 
     {% if guidePages.length and type != "camera" %}

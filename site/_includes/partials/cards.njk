@@ -12,7 +12,7 @@
 {% endmacro %}
 
 {% macro cards(items, options) %}
-<ul class="cards cards--{{ options.kind or "rows" }}">
+<ul class="cards cards--{{ options.kind or "rows" }}{% if options.columns %} cards--columns{% endif %}">
   {% for item in items %}{{ card(item, options or {}) }}{% endfor %}
 </ul>
 {% endmacro %}
