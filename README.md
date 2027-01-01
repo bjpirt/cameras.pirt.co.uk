@@ -31,7 +31,8 @@ The build generates a responsive, script-enabled sandboxed iframe and substitute
 cameras.pirt.co.uk/
 ├── content/                 Site pages; folders mirror the URLs
 │   ├── index.md             Home
-│   └── articles/            General how-to articles
+│   ├── articles/            General how-to articles
+│   └── projects/            One folder per project
 ├── research/                Unpublished research for each guide
 ├── site/                    Eleventy layouts (_includes), site data (_data) and assets (CSS)
 ├── eleventy.config.js       Build configuration

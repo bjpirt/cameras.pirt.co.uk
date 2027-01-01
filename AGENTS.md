@@ -76,7 +76,7 @@ Ground rules:
 
 ## Projects
 
-Each project has a folder, `content/projects/<project>/`, whose `index.md` is the project page. Small projects need only that page; larger ones add pages beside it for build instructions, design notes or a build log.
+Each project has a folder, `content/projects/<project>/`, whose `index.md` is the project page. Give it `collection: project` so that it is listed on the Projects and home pages. Small projects need only that page; larger ones add pages beside it for build instructions, design notes or a build log.
 
 A project page covers, in this order:
 

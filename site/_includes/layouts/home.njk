@@ -21,5 +21,9 @@ layout: layouts/base.njk
       {{ entries(collections.cameraPages) }}
     </section>
     {% endif %}
+    <section>
+      <h2><a href="/projects/">Projects</a></h2>
+      {{ entries(collections.pages | inCollection("project")) }}
+    </section>
   </div>
 </main>

@@ -7,5 +7,6 @@ export default {
   // Top-level sections in navigation order.
   sections: [
     { title: "Articles", url: "/articles/" },
+    { title: "Projects", url: "/projects/" },
   ],
 };
