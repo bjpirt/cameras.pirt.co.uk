@@ -3,6 +3,7 @@ title: "Camera Test Report"
 type: project
 published: true
 collection: project
+image: images/graph.png
 description: "A free web app for recording shutter, auto exposure and light meter tests, and turning them into a PDF report."
 ---
 

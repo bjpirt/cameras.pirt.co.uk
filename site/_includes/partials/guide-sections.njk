@@ -1,0 +1,17 @@
+{# A camera's guide, in whatever sections it has. Up to six pages are shown with pictures, more as a plain list. #}
+{% from "partials/cards.njk" import card %}
+{% for section in collections.pages | sectionTree(page.url) | guideSections %}
+<section class="guide-section">
+  {% if section.title %}<h2>{% if section.url %}<a href="{{ section.url }}">{{ section.title }}</a>{% else %}{{ section.title }}{% endif %}</h2>{% endif %}
+  {% set level = "h3" if section.title else "h2" %}
+  {% if section.pages.length <= 6 %}
+  <ul class="cards cards--grid">
+    {% for node in section.pages %}{% if node.item %}{{ card(node.item, { level: level, stub: node.stub }) }}{% endif %}{% endfor %}
+  </ul>
+  {% else %}
+  <ul class="page-list">
+    {% for node in section.pages %}<li><a href="{{ node.url }}">{{ node.title }}</a>{% if node.stub %}<span>Planned</span>{% endif %}</li>{% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endfor %}

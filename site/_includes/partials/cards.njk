@@ -1,0 +1,18 @@
+{# A page in a list: small picture, title and description. #}
+{% macro card(item, options) %}
+{% set picture = item | cardImage %}
+{% set level = options.level or "h3" %}
+<li class="card{% if not picture %} card--plain{% endif %}">
+  <a class="card-link" href="{{ item.url }}">
+    <span class="card-picture" aria-hidden="true">{% if picture %}<img src="{{ picture }}" alt="{{ item.data.title }}" loading="lazy" decoding="async"{% if picture.endsWith(".svg") %} class="is-diagram"{% endif %}>{% endif %}</span>
+    <{{ level }} class="card-title">{{ item.data.title }}</{{ level }}>
+  </a>
+  {% if options.stub %}<p class="card-note">Planned</p>{% elif item.data.type == "camera" and item.data.camera_type %}<p>{{ item.data.camera_type }}</p>{% elif item.data.description %}<p>{{ item.data.description }}</p>{% endif %}
+</li>
+{% endmacro %}
+
+{% macro cards(items, options) %}
+<ul class="cards cards--{{ options.kind or "rows" }}">
+  {% for item in items %}{{ card(item, options or {}) }}{% endfor %}
+</ul>
+{% endmacro %}

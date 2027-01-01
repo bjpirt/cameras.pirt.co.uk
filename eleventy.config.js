@@ -1,6 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import markdownItAnchor from "markdown-it-anchor";
+import { cardImage, groupByMaker, guideSections, pickFeatured } from "./site/lib/cards.js";
+import { stepsPlugin } from "./site/lib/steps.js";
+import { svgSizePlugin } from "./site/lib/svg-size.js";
 
 const INPUT_DIR = "content";
 const ASSET_EXTENSIONS = "png,jpg,jpeg,gif,svg,webp,avif,pdf";
@@ -112,7 +115,7 @@ function guideSortKey(item, guideDir) {
 
 function guideDirOf(item) {
   const src = sourcePath(item.inputPath);
-  const match = src.match(/^(in-depth-guides\/[^/]+\/guide)\//);
+  const match = src.match(/^(in-depth-guides\/[^/]+)\//);
   return match ? match[1] : null;
 }
 
@@ -126,6 +129,11 @@ export default function (eleventyConfig) {
     md.use(rewriteLinksPlugin);
     // Wide tables scroll sideways, so they need to be reachable by keyboard.
     md.renderer.rules.table_open = () => '<table tabindex="0">\n';
+  });
+
+  eleventyConfig.amendLibrary("md", (md) => {
+    md.use(stepsPlugin);
+    md.use(svgSizePlugin, { inputDir: INPUT_DIR });
   });
 
   // Agent briefs live beside the content but are not part of the site.
@@ -143,6 +151,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy(`${INPUT_DIR}/**/*.{${ASSET_EXTENSIONS}}`);
   eleventyConfig.addPassthroughCopy({ "site/assets": "assets" });
   eleventyConfig.addWatchTarget("site/assets/");
+  eleventyConfig.addWatchTarget("site/lib/");
 
   eleventyConfig.addGlobalData("layout", "layouts/page.njk");
 
@@ -153,16 +162,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection("cameraGuides", (api) =>
     api
       .getAll()
-      .filter((item) => /\/in-depth-guides\/[^/]+\/guide\/index\.md$/.test(item.inputPath))
+      .filter((item) => /\/in-depth-guides\/[^/]+\/index\.md$/.test(item.inputPath))
       .sort((a, b) => a.url.localeCompare(b.url)),
-  );
-
-  // Camera hub pages, listed on the home page.
-  eleventyConfig.addCollection("cameraPages", (api) =>
-    api
-      .getAll()
-      .filter((item) => item.data.type === "camera")
-      .sort((a, b) => a.data.title.localeCompare(b.data.title)),
   );
 
   // All pages of the guide that `url` belongs to, in reading order.
@@ -191,6 +192,7 @@ export default function (eleventyConfig) {
       const node = nodeFor(item.url);
       node.title = item.data.nav_title || item.data.title;
       node.stub = isStub(item.inputPath);
+      node.item = item;
       node.sortKey = sourcePath(item.inputPath).replace(/(^|\/)index\.md$/, "$1");
     }
     for (const node of nodes.values()) {
@@ -204,18 +206,6 @@ export default function (eleventyConfig) {
     return nodes.get(sectionUrl) || null;
   });
 
-  eleventyConfig.addFilter("breadcrumbs", (collection, url) => {
-    const titles = new Map(collection.map((item) => [item.url, item.data.nav_title || item.data.title]));
-    const crumbs = [];
-    let current = url.replace(/[^/]+\/$/, "");
-    while (current && current !== "/") {
-      if (titles.has(current)) crumbs.unshift({ url: current, title: titles.get(current) });
-      current = current.replace(/[^/]+\/$/, "");
-    }
-    crumbs.unshift({ url: "/", title: "Home" });
-    return url === "/" ? [] : crumbs;
-  });
-
   // Second-level headings of a rendered page, for its contents list.
   eleventyConfig.addFilter("headings", (html) =>
     [...String(html).matchAll(/<h2 id="([^"]+)"[^>]*>(.*?)<\/h2>/gs)].map(([, id, inner]) => ({
@@ -226,12 +216,28 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("pageByUrl", (collection, url) => collection.find((item) => item.url === url));
 
-  // Pages whose front matter has `collection: <name>`, sorted by title.
+  // Pages whose front matter has `collection: <name>`, sorted by title. Camera pages are
+  // the "camera" collection without needing to say so.
   eleventyConfig.addFilter("inCollection", (collection, name) =>
     collection
-      .filter((item) => item.data.collection === name)
+      .filter((item) => item.data.collection === name || (name === "camera" && item.data.type === "camera"))
       .sort((a, b) => String(a.data.title).localeCompare(String(b.data.title))),
   );
+
+  eleventyConfig.addFilter("cardImage", (item) => cardImage(item, resolveHref));
+  eleventyConfig.addFilter("pickFeatured", pickFeatured);
+  eleventyConfig.addFilter("groupByMaker", groupByMaker);
+  eleventyConfig.addFilter("guideSections", guideSections);
+
+  // The page whose tree is shown beside `url`: the camera for a guide page, or the
+  // section for one that holds folders of pages. Null if the page needs no such list.
+  eleventyConfig.addFilter("sidebarRoot", (collection, url) => {
+    const camera = url.match(/^(\/in-depth-guides\/[^/]+\/)./);
+    if (camera) return camera[1];
+    const [section] = url.match(/^\/[^/]+\//) || [];
+    if (!section || section === "/in-depth-guides/") return null;
+    return collection.some((item) => item.url?.startsWith(section) && item.url.split("/").length > 4) ? section : null;
+  });
 
   // Front-matter links (e.g. prerequisites) are written like body links.
   eleventyConfig.addFilter("resolveLink", (href, inputPath) => resolveHref(href, inputPath));

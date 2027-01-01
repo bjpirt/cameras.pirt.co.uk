@@ -3,6 +3,7 @@ title: "How to adjust a camera's shutter speeds"
 published: true
 description: "How to set curtain travel times and bring a mechanical focal-plane shutter back within tolerance."
 collection: article
+image: images/shutter-speed-dial.jpg
 ---
 
 # How to adjust a camera's shutter speeds
